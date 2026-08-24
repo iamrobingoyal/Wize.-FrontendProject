@@ -77,21 +77,21 @@ export default function Dashboard({ user }) {
         </article>
 
         {/* Scam Spotter Assessment Card */}
-        <article className="glass-card" style={{ position: "relative", minHeight: "200px" }}>
-          <span className="card-badge risk" style={{ background: progress.assessmentScore !== null ? "var(--blue-soft)" : "var(--teal-soft)", color: progress.assessmentScore !== null ? "var(--blue)" : "var(--teal)" }}>
-            {progress.assessmentScore !== null ? "ACCURACY" : "EVALUATION"}
+        <article className="glass-card" style={{ position: "relative", minHeight: "200px", opacity: 0.85 }}>
+          <span className="card-badge" style={{ background: "var(--border)", color: "var(--text-secondary)" }}>
+            COMING SOON
           </span>
           <p className="card-label">SCAM DETECTION QUIZ</p>
           <h3 className="card-value" style={{ fontSize: "28px" }}>
-            {quizAccuracy}
+            Coming soon
           </h3>
           <p className="card-desc" style={{ marginTop: "12px" }}>
             Check your accuracy at spotting phishing links, fake QR codes, and SMS scams.
           </p>
           <div style={{ marginTop: "20px" }}>
-            <Link to="/safety" className="secondary-btn" style={{ fontSize: "13px", fontWeight: "600" }}>
-              {progress.assessmentScore !== null ? "Review incorrect scenarios →" : "Take Assessment →"}
-            </Link>
+            <span className="secondary-btn" style={{ fontSize: "13px", fontWeight: "600", opacity: 0.5, cursor: "not-allowed" }}>
+              Take Assessment →
+            </span>
           </div>
         </article>
 

@@ -16,11 +16,11 @@ export default function Home() {
       { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power2.out" }
     );
 
-    // 2. Hero dashboard visual floating glass cards entry
+    // 2. Hero dashboard visual entry
     gsap.fromTo(
-      ".hero-visual-dashboard .glass-card",
-      { opacity: 0, scale: 0.92, y: 35 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "back.out(1.4)" }
+      ".hero-visual-dashboard .hero-image",
+      { opacity: 0, scale: 0.95, y: 35 },
+      { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: "power3.out" }
     );
 
     // 3. Stats container scroll-driven entry
@@ -200,30 +200,13 @@ export default function Home() {
           </div>
 
           <div className="hero-visual-dashboard">
-            <div className="glass-card safety-rating-card">
-              <span className="card-badge safe">SAFE</span>
-              <p className="card-label">YOUR SECURITY STATUS</p>
-              <h3 className="card-value">98%</h3>
-              <p className="card-desc">Excellent habit score. Keep it up.</p>
+            <div className="hero-image-wrapper">
+              <img 
+                src="/images/wize-hero.png" 
+                alt="Wize Payment Safety Mockup" 
+                className="hero-image" 
+              />
             </div>
-            
-            <div className="glass-card scam-alert-card">
-              <span className="card-badge risk">ALERT</span>
-              <p className="card-label">SCAM DETECTION</p>
-              <h4 className="card-title">Phishing SMS Blocked</h4>
-              <p className="card-desc">Source: Unknown UPI link</p>
-            </div>
-            
-            <div className="glass-card simulator-status-card">
-              <span className="card-badge active">PRACTICE</span>
-              <p className="card-label">SIMULATOR SANDBOX</p>
-              <div className="simulator-amount">
-                <span>₹5,000</span>
-                <small>UPI Sandbox</small>
-              </div>
-              <p className="card-desc">Ready to test safe payment steps.</p>
-            </div>
-            
             <div className="hero-visual-backdrop"></div>
           </div>
 

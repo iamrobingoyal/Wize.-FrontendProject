@@ -2,18 +2,19 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer" id="site-footer">
       <div className="footer-container">
         
-        {/* Column 1: Brand Info */}
+        {/* Column 1: About Us */}
         <div className="footer-column">
-          <div className="footer-brand">
+          <h4>About Us</h4>
+          <div className="footer-brand" style={{ marginTop: "12px" }}>
             <span className="brand-logo-text">
               Wize<span className="brand-dot">.</span>
             </span>
           </div>
-          <p className="footer-tagline">
-            Simple payment concepts, scam awareness, and safe digital transaction practices for everyone.
+          <p className="footer-tagline" style={{ marginTop: "8px" }}>
+            Wize is an interactive learning platform designed to demystify digital finance, teach scam defense, and build confidence through hands-on practice. We empower everyday users to transact safely.
           </p>
         </div>
 

@@ -136,6 +136,17 @@ export default function Navbar({ user, setUser }) {
             Home
           </NavLink>
 
+          <a
+            href="#site-footer"
+            onClick={(e) => {
+              e.preventDefault();
+              closeMenu();
+              document.getElementById("site-footer")?.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
+            About Us
+          </a>
+
           {user && (
             <>
               <NavLink
