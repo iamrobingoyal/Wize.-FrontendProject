@@ -8,11 +8,11 @@ Use this file to record and account for features you build, branches you push, a
 
 ## Contribution Log
 
-### In Progress / Assigned Tasks
-- [ ] Build custom `useCountdown` hook for simulated transaction OTP delay timers.
-- [ ] Implement multi-step sandbox payment form (Amount -> UPI ID -> OTP validation -> Success state).
-- [ ] Insert dynamic contextual advisory warnings on each sandbox transaction stage.
-- [ ] Store transaction status ("Simulator Completed") to local storage on payment success.
+### Completed Tasks
+- [x] Build custom `useCountdown` hook for simulated transaction OTP delay timers.
+- [x] Implement multi-step sandbox payment form (Amount -> UPI ID -> OTP validation -> Success state).
+- [x] Insert dynamic contextual advisory warnings on each sandbox transaction stage.
+- [x] Store transaction status ("Simulator Completed") to local storage on payment success.
 
 ### Branches Created & Pushed
-- [ ] `somesh/payment-simulator`
+- [x] `somesh`
