@@ -1,382 +1,41 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { topics } from "../data/topics";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Icon from "../components/Icon";
+import { useAuth } from "../context/AuthContext";
 
-// Register ScrollTrigger plugin
-gsap.registerPlugin(ScrollTrigger);
+const tools = [
+  { number: "01", icon: "shield", label: "CHECK A MESSAGE", title: "Spot the pressure.", description: "Paste a suspicious message and see the warning signs explained, one by one.", to: "/shield", action: "Inspect a message", tone: "mint" },
+  { number: "02", icon: "practice", label: "PRACTICE A DECISION", title: "Build the reflex.", description: "Step into realistic scam situations and practise your next move without real money.", to: "/practice", action: "Explore missions", tone: "lavender" },
+  { number: "03", icon: "help", label: "GET HELP", title: "Know what comes next.", description: "If something already happened, find a clear checklist and official reporting links.", to: "/recovery", action: "Find help", tone: "peach" },
+];
 
 export default function Home() {
-  useEffect(() => {
-    // 1. Hero text fade-in and slide-up on mount
-    gsap.fromTo(
-      ".hero-copy > *",
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: "power2.out" }
-    );
-
-    // 2. Hero dashboard visual entry
-    gsap.fromTo(
-      ".hero-visual-dashboard .hero-image",
-      { opacity: 0, scale: 0.95, y: 35 },
-      { opacity: 1, scale: 1, y: 0, duration: 1.0, ease: "power3.out" }
-    );
-
-    // 3. Stats container scroll-driven entry
-    gsap.fromTo(
-      ".stats",
-      { opacity: 0, y: 40 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".stats",
-          start: "top 92%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // 4. Feature cards staggered scroll-driven entry
-    gsap.fromTo(
-      ".feature-card",
-      { opacity: 0, y: 50 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".features",
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // 5. Timeline journey items slide-in on scroll
-    gsap.fromTo(
-      ".timeline-item",
-      { opacity: 0, x: -30 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-        stagger: 0.18,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".timeline-container",
-          start: "top 80%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // 6. Topics preview left column scroll-driven entry
-    gsap.fromTo(
-      ".topics-preview > div:first-child",
-      { opacity: 0, x: -50 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".topics-preview",
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // 7. Topics preview right column rows staggered entry
-    gsap.fromTo(
-      ".preview-topic",
-      { opacity: 0, x: 50 },
-      {
-        opacity: 1,
-        x: 0,
-        duration: 0.8,
-        stagger: 0.15,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".preview-topic-list",
-          start: "top 85%",
-          toggleActions: "play none none none"
-        }
-      }
-    );
-
-    // Cleanup triggers on component unmount
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
-
-  const handleTopicMouseEnter = (index) => {
-    // Animate current hovered item
-    gsap.to(`.preview-topic:nth-child(${index + 1})`, {
-      x: 10,
-      duration: 0.35,
-      ease: "power2.out"
-    });
-    // Animate arrow of hovered item
-    gsap.to(`.preview-topic:nth-child(${index + 1}) .preview-topic-arrow`, {
-      x: 8,
-      color: "var(--primary)",
-      duration: 0.35,
-      ease: "power2.out"
-    });
-    // Dim all other items
-    gsap.to(`.preview-topic:not(:nth-child(${index + 1}))`, {
-      opacity: 0.3,
-      duration: 0.35,
-      ease: "power2.out"
-    });
-  };
-
-  const handleTopicMouseLeave = () => {
-    // Reset all items
-    gsap.to(".preview-topic", {
-      x: 0,
-      opacity: 1,
-      duration: 0.35,
-      ease: "power2.out"
-    });
-    gsap.to(".preview-topic-arrow", {
-      x: 0,
-      color: "var(--text-secondary)",
-      duration: 0.35,
-      ease: "power2.out"
-    });
-  };
-
-  return (
-    <>
-      {/* HERO SECTION */}
-      <section className="hero">
-        <div className="hero-container">
-
-          <div className="hero-copy">
-            <p className="eyebrow">
-              YOUR GUIDE TO DIGITAL FINANCIAL SAFETY
-            </p>
-
-            <h1>
-              Learn Smart.
-              <br />
-              Pay Safe.
-              <br />
-              Stay <em>Wize.</em>
-            </h1>
-
-            <p className="hero-description">
-              Wize helps you understand digital payments, avoid scams, and build smart financial habits through simple lessons and sandbox practices.
-            </p>
-
-            <div className="hero-buttons">
-              <Link to="/learn" className="primary-btn">
-                Start learning
-                <span>→</span>
-              </Link>
-            </div>
-
-            <div className="trust-row">
-              <div className="avatar-stack">
-                <span>🛡️</span>
-                <span>🔒</span>
-                <span>✦</span>
-              </div>
-
-              <p>
-                Built for confident digital learning
-                <b> ♥</b>
-              </p>
-            </div>
-          </div>
-
-          <div className="hero-visual-dashboard">
-            <div className="hero-image-wrapper">
-              <img 
-                src="/images/wize-hero.png" 
-                alt="Wize Payment Safety Mockup" 
-                className="hero-image" 
-              />
-            </div>
-            <div className="hero-visual-backdrop"></div>
-          </div>
-
+  const { user } = useAuth();
+  return <main className="fresh-home">
+    <section className="fresh-hero">
+      <div className="container fresh-hero-grid">
+        <div className="fresh-hero-copy">
+          <span className="fresh-kicker"><span className="kicker-dot" /> DIGITAL PAYMENT SAFETY, MADE HUMAN</span>
+          <h1>A little pause can make a <em>big difference.</em></h1>
+          <p>Scams rely on urgency. Wize helps you slow down, recognise the signs, and make a safer next move.</p>
+          <div className="fresh-actions"><Link className="fresh-button primary" to="/shield">Check a message</Link><Link className="fresh-button outline" to={user ? "/practice" : "/signup"}>Try a practice mission</Link></div>
+          <div className="fresh-privacy"><span className="privacy-icon"><Icon name="lock" size={16} /></span><span>Message checks stay on your device.<br /><b>No bank account or real payment needed.</b></span></div>
         </div>
-      </section>
-
-      {/* STATS SECTION */}
-      <section className="stats">
-        <div>
-          <strong>50K+</strong>
-          <span>Happy learners</span>
+        <div className="hero-visual" aria-label="Illustration showing a suspicious refund message and its warning signs">
+          <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
+          <div className="visual-heading"><span>THE PAUSE PRACTICE</span><span>✳</span></div>
+          <div className="message-window"><div className="window-top"><span className="message-avatar">!</span><div><strong>Unknown sender</strong><small>Just now · SMS</small></div><span className="window-dots">•••</span></div><div className="message-body">Your account is <mark>blocked!</mark> Scan this QR code and enter your <mark>UPI PIN</mark> to receive your refund immediately.</div><div className="message-foot">EXAMPLE MESSAGE <span>↗</span></div></div>
+          <div className="insight-card insight-one"><span className="insight-symbol">✳</span><div><strong>Urgency detected</strong><small>Pressure is a warning sign</small></div></div>
+          <div className="insight-card insight-two"><span className="insight-symbol coral">!</span><div><strong>Secret requested</strong><small>Never share your UPI PIN</small></div></div>
+          <div className="visual-caption">PAUSE <span>✳</span> VERIFY <span>✳</span> DECIDE</div>
         </div>
-
-        <div>
-          <strong>25+</strong>
-          <span>Interactive lessons</span>
-        </div>
-
-        <div>
-          <strong>100%</strong>
-          <span>Safety focused</span>
-        </div>
-
-        <div>
-          <strong>4.9/5</strong>
-          <span>Learner rating</span>
-        </div>
-      </section>
-
-      {/* FEATURES SECTION */}
-      <section className="features">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">WHY WIZE</p>
-
-            <h2>
-              Simple learning.
-              <br />
-              Smarter decisions.
-            </h2>
-          </div>
-
-          <p>
-            Learn the important ideas behind digital payments through clear, practical, and easy-to-understand lessons.
-          </p>
-        </div>
-
-        <div className="feature-grid">
-          <article className="feature-card">
-            <span className="feature-number">01</span>
-            <div className="feature-icon">◎</div>
-            <h3>Learn</h3>
-            <p>Understand digital payments without confusing technical jargon.</p>
-          </article>
-
-          <article className="feature-card">
-            <span className="feature-number">02</span>
-            <div className="feature-icon">◈</div>
-            <h3>Stay Safe</h3>
-            <p>Recognise common mistakes, fraud patterns, and risky payment situations.</p>
-          </article>
-
-          <article className="feature-card">
-            <span className="feature-number">03</span>
-            <div className="feature-icon">◉</div>
-            <h3>Build Confidence</h3>
-            <p>Practice what you learn in a sandbox and make secure decisions before you pay.</p>
-          </article>
-        </div>
-      </section>
-
-      {/* NEW SECTION: JOURNEY TIMELINE */}
-      <section className="timeline-section">
-        <div className="section-heading" style={{ marginBottom: "64px" }}>
-          <div>
-            <p className="eyebrow">YOUR JOURNEY</p>
-            <h2>How Wize works.</h2>
-          </div>
-          <p>
-            Follow our five-step path to master digital payment concepts, practice transactions safely, and secure your financial accounts.
-          </p>
-        </div>
-
-        <div className="timeline-container">
-          <div className="timeline-line"></div>
-          
-          <article className="timeline-item">
-            <span className="timeline-number">01</span>
-            <div className="timeline-content">
-              <h3>Create Secure Profile</h3>
-              <p>Sign up in seconds to set up your mock session. Your progress is stored locally on your device for absolute privacy.</p>
-            </div>
-          </article>
-
-          <article className="timeline-item">
-            <span className="timeline-number">02</span>
-            <div className="timeline-content">
-              <h3>Learn Key Concepts</h3>
-              <p>Explore plain-language glossary terms to understand definitions of UPI IDs, 2FA codes, CVVs, and QR scanners.</p>
-            </div>
-          </article>
-
-          <article className="timeline-item">
-            <span className="timeline-number">03</span>
-            <div className="timeline-content">
-              <h3>Simulate Transactions</h3>
-              <p>Practice sending money in a risk-free, guided sandboxed simulator equipped with contextual safety alerts.</p>
-            </div>
-          </article>
-
-          <article className="timeline-item">
-            <span className="timeline-number">04</span>
-            <div className="timeline-content">
-              <h3>Spot Red Flags</h3>
-              <p>Evaluate your ability to identify scam traps like fraudulent links, spoof bank SMS, and fake QR payment claims.</p>
-            </div>
-          </article>
-
-          <article className="timeline-item">
-            <span className="timeline-number">05</span>
-            <div className="timeline-content">
-              <h3>Audit Safety Checklist</h3>
-              <p>Tick off daily security habits to compute and increase your Safety Rating score, reinforcing lifelong secure habits.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* TOPICS PREVIEW SECTION */}
-      <section className="topics-preview">
-        <div>
-          <p className="eyebrow">
-            START LEARNING
-          </p>
-
-          <h2>
-            Understand the things you use every day.
-          </h2>
-
-          <p>
-            Start with four essential topics designed for everyday digital payments.
-          </p>
-
-          <Link to="/learn" className="primary-btn">
-            View all lessons
-            <span>→</span>
-          </Link>
-        </div>
-
-        <div className="preview-topic-list">
-          {topics.map((topic, index) => (
-            <Link
-              className="preview-topic"
-              to={`/learn/${topic.id}`}
-              key={topic.id}
-              onMouseEnter={() => handleTopicMouseEnter(index)}
-              onMouseLeave={handleTopicMouseLeave}
-            >
-              <span>{topic.number}</span>
-
-              <div>
-                <strong>{topic.title}</strong>
-                <small>{topic.short}</small>
-              </div>
-
-              <span className="preview-topic-arrow">→</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-    </>
-  );
+      </div>
+    </section>
+    <section className="fresh-ticker" aria-label="Safety reminder"><div className="container"><span>STOP THE RUSH</span><b>✳</b><span>CHECK THE DETAILS</span><b>✳</b><span>TRUST YOUR PAUSE</span><b>✳</b><span>KEEP LEARNING</span></div></section>
+    <section className="container fresh-tools-section">
+      <div className="fresh-section-heading"><div><span className="section-eyebrow">A SAFER NEXT STEP</span><h2>Where would you like<br />to start?</h2></div><p>Whether you're curious, unsure, or need help now, there's a place for you here.</p></div>
+      <div className="fresh-tool-grid">{tools.map((tool) => <Link to={tool.to} className={`fresh-tool-card ${tool.tone}`} key={tool.number}><div className="tool-card-top"><span className="tool-card-icon"><Icon name={tool.icon} size={24} /></span><span>{tool.number} / 03</span></div><div><span className="tool-label">{tool.label}</span><h3>{tool.title}</h3><p>{tool.description}</p></div><span className="tool-card-action">{tool.action}</span></Link>)}</div>
+    </section>
+    <section className="fresh-why"><div className="container fresh-why-grid"><div><span className="section-eyebrow">WHY WIZE EXISTS</span><h2>Scammers create the rush.<br /><em>We make room to think.</em></h2></div><div><p>A convincing message can happen to anyone. Wize turns common payment-scam patterns into practical, judgment-free learning.</p><Link to="/learn" className="fresh-text-link">Explore the learning library</Link></div></div></section>
+    <section className="container fresh-recovery"><div><span>NEED HELP NOW?</span><h2>You don't have to figure<br />it out alone.</h2><p>Get practical next steps and official reporting contacts.</p></div><Link to="/recovery" className="fresh-button light">View recovery guide</Link></section>
+  </main>;
 }

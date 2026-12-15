@@ -1,12 +1,8 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import AuthGate from "./AuthGate";
 
-export default function ProtectedRoute({ children, user }) {
-  const location = useLocation();
-
-  if (!user) {
-    // Redirect the user to /login page, saving the route they attempted to access
-    return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
+export default function ProtectedRoute({ children }) {
+  const { user } = useAuth();
+  if (!user) return <AuthGate />;
   return children;
 }

@@ -1,88 +1,51 @@
-const safetyTips = [
-  {
-    icon: "🔐",
-    title: "Protect Your OTP",
-    text: "Never share your OTP, PIN or password with anyone, even if they claim to be from your bank.",
-    tone: "gold"
-  },
-  {
-    icon: "🧾",
-    title: "Check Before You Pay",
-    text: "Always verify the receiver's name and payment details before completing a transaction.",
-    tone: "blue"
-  },
-  {
-    icon: "🔎",
-    title: "Scan QR Codes Carefully",
-    text: "Do not scan unknown QR codes or enter your PIN to receive money.",
-    tone: "violet"
-  },
-  {
-    icon: "🔗",
-    title: "Avoid Suspicious Links",
-    text: "Do not click unknown links or install apps sent by unknown people.",
-    tone: "teal"
-  }
-];
+import { habits } from "../data/habits";
+import { useProgress } from "../state/progress.jsx";
+import { recoveryCheckToggled } from "../state/progressStore.js";
+import PageHeader from "../components/PageHeader";
+import NextSteps from "../components/NextSteps";
+import JourneyStrip from "../components/JourneyStrip";
+import Icon from "../components/Icon";
 
 export default function Safety() {
+  const { state, dispatch } = useProgress();
+  const completed = habits.filter((habit) => state.checks.includes(`habit-${habit.id}`)).length;
+
   return (
-    <section className="safety-page">
+    <main className="container page narrow">
+      <JourneyStrip current="progress" />
+      <PageHeader
+        title="Safety habits"
+        lede="Five habits that stop most payment scams. Ticks stay on your local profile. This is a reminder, not a security score."
+      />
 
-      {/* Hero Section */}
-      <div className="safety-hero">
-        <p className="eyebrow">
-          STAY SAFE ONLINE
-        </p>
-
-        <h1>
-          Confidence begins
-          <br />
-          with <span>caution.</span>
-        </h1>
-
-        <p className="safety-description">
-          Learn simple ways to protect your money, personal information,
-          OTPs and digital accounts.
-        </p>
+      <div className="habit-progress">
+        <span>{completed} of {habits.length} habits ticked</span>
+        <div className="progress-track" aria-hidden="true"><span style={{ width: `${(completed / habits.length) * 100}%` }} /></div>
       </div>
 
+      <section className="habit-list">
+        {habits.map((habit) => {
+          const checked = state.checks.includes(`habit-${habit.id}`);
+          return (
+            <label className={`habit-row ${checked ? "checked" : ""}`} key={habit.id}>
+              <input type="checkbox" checked={checked} onChange={() => dispatch(recoveryCheckToggled(`habit-${habit.id}`))} />
+              <span className="habit-box" aria-hidden="true">{checked && <Icon name="check" size={14} />}</span>
+              <span className="habit-text">
+                <strong>{habit.title}</strong>
+                <small>{habit.text}</small>
+              </span>
+            </label>
+          );
+        })}
+      </section>
 
-      {/* Safety Cards */}
-      <div className="safety-grid">
-        {safetyTips.map((tip) => (
-          <article
-            className={`safety-card ${tip.tone}`}
-            key={tip.title}
-          >
-            <div className="safety-image">
-              {tip.icon}
-            </div>
-
-            <h3>{tip.title}</h3>
-
-            <p>{tip.text}</p>
-          </article>
-        ))}
-      </div>
-
-
-      {/* Bottom Tip */}
-      <div className="safety-tip">
-        <p className="eyebrow">
-          REMEMBER
-        </p>
-
-        <h2>
-          Pause. Check. Then Pay.
-        </h2>
-
-        <p>
-          Taking a few seconds to verify information can help you
-          avoid digital payment mistakes and scams.
-        </p>
-      </div>
-
-    </section>
+      <NextSteps
+        items={[
+          { to: "/shield", icon: "shield", title: "Check a message", text: "Apply the habits to something real." },
+          { to: "/practice", icon: "practice", title: "Practice missions", text: "Test the habits under pressure." },
+          { to: "/recovery", icon: "help", title: "If something went wrong", text: "Get a checklist and official contacts.", tone: "urgent" },
+        ]}
+      />
+    </main>
   );
 }

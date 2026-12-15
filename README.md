@@ -1,330 +1,34 @@
-```text
-██╗    ██╗██╗███████╗███████╗
-██║    ██║██║╚══███╔╝██╔════╝
-██║ █╗ ██║██║  ███╔╝ █████╗
-██║███╗██║██║ ███╔╝  ██╔══╝
-╚███╔███╔╝██║███████╗███████╗
- ╚══╝╚══╝ ╚═╝╚══════╝╚══════╝
-```
+# Wize — a little pause can make a big difference
 
-### 💳 Learn Smart • 🔐 Stay Safe • ✨ Pay Wize
+Wize is a digital payment safety learning app, rebuilt from the supplied Wize project for Front End Engineering-II. Its problem: fraudsters use urgency, impersonation and confusing payment requests to make people act before checking. Its solution: help people inspect suspicious messages, learn patterns, practise decisions in fictional scenarios, and find next steps after an incident.
 
-*A modern and interactive frontend platform that helps users understand digital payments and build safer financial habits.*
+## Run locally
 
-<br/>
+Requires Node.js 22 or later. From this directory:
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)](#)
-[![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](#)
-[![React Router](https://img.shields.io/badge/React_Router-7-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)]
-[![GSAP](https://img.shields.io/badge/GSAP-Animations-88CE02?style=for-the-badge)](#)
-
-</div>
-
----
-
-## ✨ What is Wize?
-
-Wize is a **user-friendly digital financial learning platform** designed to make digital payments easier to understand and safer to use.
-
-The project focuses on helping users:
-
-- 📚 Understand important digital payment concepts
-- 🔐 Learn safe online financial practices
-- 🛡️ Identify common payment scams and red flags
-- 📊 Track learning and safety progress
-- 🎯 Build confidence before making digital transactions
-
-```text
-        💡 LEARN
-          │
-          ▼
-     ┌───────────┐
-     │   W I Z E │
-     └───────────┘
-      ▲     ▲     ▲
-      │     │     │
-    🔐     💳    📈
-   SAFE   PAY   GROW
-```
-
----
-
-# 🌟 Features
-
-### 🏠 Beautiful Home Experience
-An animated landing page that introduces the Wize platform and its mission.
-
-### 📚 Learn Digital Payments
-Explore beginner-friendly topics with simple explanations, important points and practical examples.
-
-### 🔐 Safety First
-Learn important digital safety habits such as:
-
-- Protecting OTPs and passwords
-- Checking payment details
-- Scanning QR codes carefully
-- Avoiding suspicious links
-
-### 👤 Authentication System
-A frontend mock authentication flow with:
-
-```text
-┌──────────────┐
-│   SIGN UP ✦  │
-└──────┬───────┘
-       ▼
-┌──────────────┐
-│    LOGIN     │
-└──────┬───────┘
-       ▼
-┌──────────────┐
-│   DASHBOARD  │
-└──────────────┘
-```
-
-### 🛡️ Protected Routes
-Private sections of the application are protected using `ProtectedRoute`.
-
-### 📊 Personal Dashboard
-Users can view and track their learning and safety-related progress.
-
-### 💾 Local Storage
-Session and progress information are stored locally in the browser.
-
-### 🎨 Smooth Animations
-GSAP and ScrollTrigger are used to create smooth and engaging visual interactions.
-
-### 🌗 Theme Support
-Includes a theme toggle for a more comfortable user experience.
-
-### ♿ Accessibility Widget
-Additional accessibility support is included to improve usability.
-
-### 🧪 Practice Mode — Coming Soon
-Interactive payment scenarios and quick safety exercises are planned for the Practice section.
-
-```text
-╭────────────────────────────────────╮
-│  🚧  PRACTICE MODE                 │
-│                                    │
-│        Coming Soon... ✨           │
-│                                    │
-│  Learn • Practice • Build Trust    │
-╰────────────────────────────────────╯
-```
-
----
-
-# 🧭 Website Pages
-
-```text
-                         ┌──────────────┐
-                         │   🏠 HOME    │
-                         └──────┬───────┘
-                                │
-                ┌───────────────┼───────────────┐
-                ▼               ▼               ▼
-          ┌──────────┐    ┌──────────┐    ┌──────────┐
-          │ 📚 LEARN │    │ 🔐 SAFETY│    │ 🧪PRACTICE│
-          └────┬─────┘    └──────────┘    └──────────┘
-               │
-               ▼
-        ┌───────────────┐
-        │ 📖 TOPIC PAGE │
-        └───────────────┘
-
-      🔑 LOGIN / SIGNUP
-               │
-               ▼
-        ┌───────────────┐
-        │ 📊 DASHBOARD  │
-        └───────────────┘
-```
-
-| Page | Description |
-|---|---|
-| 🏠 Home | Introduction to Wize and its main purpose |
-| 📚 Learn | Browse digital payment learning topics |
-| 📖 Topic Details | Explore each topic in detail |
-| 🔐 Safety | Learn essential digital financial safety tips |
-| 🧪 Practice | Interactive practice area *(coming soon)* |
-| 🔑 Login | Access an existing user session |
-| ✨ Signup | Create a new mock user account |
-| 📊 Dashboard | Track progress and safety awareness |
-| 🚫 404 | Custom page for invalid routes |
-
----
-
-# 🛠️ Tech Stack
-
-```text
-╭──────────────────────────────────────────╮
-│              WIZE TECH STACK             │
-├──────────────────────────────────────────┤
-│  ⚛️  React 19                            │
-│  ⚡  Vite                                │
-│  🧭  React Router DOM                    │
-│  ✨  GSAP + ScrollTrigger                │
-│  💾  Browser Local Storage               │
-│  🎨  Custom CSS                          │
-╰──────────────────────────────────────────╯
-```
-
----
-
-# 📁 Project Structure
-
-```text
-WIZE
-│
-├── 📂 src
-│   ├── 📂 components
-│   │   ├── AccessibilityWidget.jsx
-│   │   ├── Button.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── ProtectedRoute.jsx
-│   │   └── ThemeToggle.jsx
-│   │
-│   ├── 📂 pages
-│   │   ├── Home.jsx
-│   │   ├── Learn.jsx
-│   │   ├── TopicDetails.jsx
-│   │   ├── Safety.jsx
-│   │   ├── Practice.jsx
-│   │   ├── Login.jsx
-│   │   ├── Signup.jsx
-│   │   ├── Dashboard.jsx
-│   │   └── NotFound.jsx
-│   │
-│   ├── 📂 data
-│   │   ├── habits.js
-│   │   ├── scenarios.js
-│   │   └── topics.js
-│   │
-│   ├── 📂 hooks
-│   │   ├── useCountdown.js
-│   │   └── useLocalStorage.js
-│   │
-│   ├── 📂 styles
-│   │   └── global.css
-│   │
-│   ├── App.jsx
-│   └── main.jsx
-│
-├── package.json
-└── README.md
-```
-
----
-
-# 🚀 Getting Started
-
-### 1. Clone the repository
-
-```bash
-git clone <your-repository-url>
-```
-
-### 2. Move into the project folder
-
-```bash
-cd "Wize. Frontend Project"
-```
-
-### 3. Install dependencies
-
-```bash
-npm install
-```
-
-### 4. Start the development server
-
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-```text
-          🚀 SERVER STARTING...
+Open the local address printed in the terminal. `npm run verify` runs Jest and React Testing Library, Oxlint and the production build. `npm run preview` serves the production build after `npm run build`.
 
-     ┌─────────────────────────┐
-     │  Local: http://localhost│
-     └─────────────────────────┘
+## Features and limitations
 
-             ✨ Happy Coding!
-```
+- **Message check:** local explainable rules show matching phrases and a weighted signal score. These include selected KYC pressure, digital-arrest, app-installation, task-deposit and QR-refund phrases in English plus limited Hindi and Hinglish patterns. They do not understand language generally; even a safe warning can trigger a match. A low score does not establish safety. Do not enter PINs, OTPs, account numbers or other private details. Message text is not sent to the advisory API or saved.
+- **Practice:** six fictional missions give feedback and record unique completion and first-attempt accuracy on this browser. No payments occur. Lessons and the scam-pattern library provide context.
+- **Recovery:** context-specific starting points, a checklist, and links to India's cybercrime portal and helpline. Follow official advice; outcomes are not guaranteed.
+- **CyberDost updates:** `/resources/updates` displays recent videos from [CyberDost I4C](https://www.youtube.com/channel/UCwNX6q3b_9mtKldvGoZZ7Gw), the Indian Cyber Crime Coordination Centre's cyber-safety awareness initiative. YouTube's public Atom feed is converted to JSON by RSS2JSON; the feed needs internet access, may be delayed or rate-limited, and is not an exhaustive feed of official scam alerts. Videos can include general safety and events. Search and the suggested topic buttons apply only to the returned items; results are keyword matches, not a classification of videos.
+- **Local profile:** name and email are stored on this browser to distinguish progress. There is no server, password, secure account, or identity verification. Anyone with access to this browser can open a profile by entering the same email; do not store sensitive data here. Storage may be cleared by the browser. Older profiles created with a generated ID may not map to the new email-based ID.
 
----
+## Architecture
 
-# 📜 Available Scripts
+React functional components and JSX compose pages and shared components. React Router provides dynamic routes (`/practice/:scenarioId` and `/learn/:topicId`) and nested routing (`/resources/updates`). Context provides local profile and display preferences; Redux Toolkit owns practice progress and the current checker result. `useState` controls forms, `useEffect` manages network and subscriptions, `useMemo` derives filtered results, `useCallback` handles refresh, and `useRef` supports the display menu. The fetch service uses async/await, checks HTTP errors and cancels requests on unmount. Vite builds route-level lazy-loaded chunks.
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the Vite development server |
-| `npm run build` | Creates a production build |
-| `npm run preview` | Previews the production build |
-| `npm run lint` | Runs Oxlint |
+## Deployment and submission
 
----
+`vercel.json` and `netlify.toml` configure SPA fallbacks. Connect the repository to a hosting provider, deploy the `dist` build, and check nested routes on the real host. `.github/workflows/verify.yml` runs verification on pushes and pull requests. The team must create/use its own GitHub repository, record real contributions and commits, and confirm the deployment. No invented semester history or marks are provided.
 
-# 👨‍💻 Project Contributors
+The production dependency audit reported zero vulnerabilities at the time of development. The development-only Jest dependency tree reports moderate advisories; review `npm audit` before submission.
 
-```text
-╔══════════════════════════════════════════╗
-║            ✦ WIZE TEAM ✦                ║
-╠══════════════════════════════════════════╣
-║                                          ║
-║  👨‍💻 ROBIN                               ║
-║  Core UI • Authentication • Integration  ║
-║                                          ║
-║  🧠 SURYANSH                             ║
-║  Learning & Safety Experience            ║
-║                                          ║
-║  ⚙️ SOMESH                               ║
-║  Practice & Interactive Features         ║
-║                                          ║
-╚══════════════════════════════════════════╝
-```
-
-> The project was collaboratively built by the Wize team, with different members contributing to different parts of the application.
-
----
-
-# 🎯 Project Goal
-
-Wize is not just about making digital payments easier to understand.
-
-```text
-          KNOW
-           │
-           ▼
-        UNDERSTAND
-           │
-           ▼
-         PRACTICE
-           │
-           ▼
-          STAY SAFE
-           │
-           ▼
-      💳 PAY WIZE 💳
-```
-
-The goal is to help users become more **aware, confident and responsible** while using digital financial services.
-
----
-
-<div align="center">
-
-## 💙 Built with curiosity, creativity & clean code
-
-```text
-        /\_/\\
-       ( o.o )
-        > ^ <
-   Wize says: Stay safe! 🐾
-```
-
-### ✦ Learn smart. Stay secure. Pay Wize. ✦
-
-</div>
+See [EVALUATION-GUIDE.md](EVALUATION-GUIDE.md) for a demo script and viva preparation.

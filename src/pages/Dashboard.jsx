@@ -1,146 +1,124 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { missions } from "../data/missions";
+import { useAuth } from "../context/AuthContext";
+import { useProgress } from "../state/progress.jsx";
+import { progressReset, selectAccuracy } from "../state/progressStore.js";
+import PageHeader from "../components/PageHeader";
+import NextSteps from "../components/NextSteps";
+import JourneyStrip from "../components/JourneyStrip";
+import Icon from "../components/Icon";
 
-export default function Dashboard({ user }) {
-  const [progress] = useState(() => {
-    if (!user) return null;
-    const savedProgress = localStorage.getItem(`wize-progress-${user.id}`);
-    if (savedProgress) {
-      try {
-        return JSON.parse(savedProgress);
-      } catch {
-        // ignore
-      }
-    }
-    const initialProgress = {
-      userId: user.id,
-      assessmentScore: null,
-      assessmentAnswers: {},
-      modulesCompleted: [],
-      checklistState: [],
-      simulatorCompleted: false
-    };
-    localStorage.setItem(`wize-progress-${user.id}`, JSON.stringify(initialProgress));
-    return initialProgress;
-  });
-
-
-  if (!progress) {
-    return (
-      <main className="learn-page">
-        <div style={{ padding: "80px 0", textAlign: "center" }}>
-          <h2>Loading your safety report...</h2>
-        </div>
-      </main>
-    );
-  }
-
-  // Calculate safety rating (checklist score)
-  // Let's assume there are 5 default habits.
-  const totalHabitsCount = 5;
-  const checkedHabitsCount = progress.checklistState ? progress.checklistState.length : 0;
-  const safetyRating = Math.round((checkedHabitsCount / totalHabitsCount) * 100);
-
-  // Translate assessment score to percentage accuracy
-  const quizAccuracy = progress.assessmentScore !== null ? `${progress.assessmentScore}%` : "Not Taken";
+export default function Dashboard() {
+  const { user } = useAuth();
+  const { state, dispatch } = useProgress();
+  const accuracy = useSelector(selectAccuracy);
+  const answered = state.attempts.reduce((sum, attempt) => sum + attempt.total, 0);
+  const correct = state.attempts.reduce((sum, attempt) => sum + attempt.correct, 0);
+  const next = missions.find((mission) => !state.completed.includes(mission.id)) || missions[0];
+  const allDone = state.completed.length === missions.length;
+  const percent = (state.completed.length / missions.length) * 100;
+  const achievements = [
+    { title: "First mission", earned: state.completed.length >= 1 },
+    { title: "Sharp eyes", earned: accuracy !== null && accuracy === 100 && answered >= 3 },
+    { title: "Pattern spotter", earned: state.completed.length >= 3 },
+    { title: "Mission explorer", earned: allDone },
+  ];
+  const reset = () => {
+    if (window.confirm("Clear this profile’s Wize learning progress?")) dispatch(progressReset());
+  };
+  const firstName = user?.name?.split(" ")[0];
 
   return (
-    <main className="learn-page" style={{ paddingTop: "70px", paddingBottom: "100px" }}>
-      <section className="learn-header" style={{ marginBottom: "48px" }}>
-        <p className="eyebrow">DIGITAL LITERACY REPORT</p>
-        <h1 style={{ marginTop: "12px" }}>Welcome back, {user.name}.</h1>
-        <p style={{ marginTop: "16px", fontSize: "17px", maxWidth: "600px" }}>
-          Here is your digital financial safety progress report. Complete simulated sandbox practices, audit your daily payment habits, and verify your scam-spotting accuracy.
-        </p>
+    <main className="container page">
+      <JourneyStrip current="progress" />
+      <PageHeader
+        title={firstName ? `Welcome back, ${firstName}` : "Your progress"}
+        lede="Step four: see the reflex you are building. This is a practice record on this browser, not a safety score."
+      />
+
+      <section className="metric-grid" aria-label="Summary">
+        <article className="metric">
+          <span>Missions completed</span>
+          <strong>{state.completed.length}<small> / {missions.length}</small></strong>
+          <div className="progress-track" aria-hidden="true"><span style={{ width: `${percent}%` }} /></div>
+        </article>
+        <article className="metric">
+          <span>Decision accuracy</span>
+          <strong>{accuracy === null ? "—" : `${accuracy}%`}</strong>
+          <p>{answered ? `${correct} correct of ${answered} answered` : "Complete a mission to start"}</p>
+        </article>
+        <article className="metric">
+          <span>Practice points</span>
+          <strong>{state.completed.length * 25}</strong>
+          <p>25 for each unique mission</p>
+        </article>
       </section>
 
-      {/* Grid of Glass Cards */}
-      <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px", marginBottom: "64px" }}>
-        
-        {/* Simulator Card */}
-        <article className="glass-card" style={{ position: "relative", minHeight: "200px" }}>
-          <span className="card-badge active" style={{ background: progress.simulatorCompleted ? "var(--blue-soft)" : "var(--surface-soft)", color: progress.simulatorCompleted ? "var(--blue)" : "var(--text-secondary)" }}>
-            {progress.simulatorCompleted ? "COMPLETED" : "PENDING"}
-          </span>
-          <p className="card-label">SANDBOX SIMULATOR</p>
-          <h3 className="card-value" style={{ fontSize: "28px" }}>
-            {progress.simulatorCompleted ? "Sandbox Verified" : "Practice Required"}
-          </h3>
-          <p className="card-desc" style={{ marginTop: "12px" }}>
-            Simulate a full step-by-step UPI payment flow in a safe sandbox.
-          </p>
-          <div style={{ marginTop: "20px" }}>
-            <Link to="/practice" className="secondary-btn" style={{ fontSize: "13px", fontWeight: "600" }}>
-              {progress.simulatorCompleted ? "Practice again →" : "Launch Simulator →"}
-            </Link>
-          </div>
+      <section className="dash-columns">
+        <article className="panel">
+          <h2>{allDone ? "All missions complete" : "Up next"}</h2>
+          <h3>{next.title}</h3>
+          <p>{next.situation}</p>
+          <Link className="btn btn-primary" to={`/practice/${next.id}`}>
+            {allDone ? "Review this mission" : "Start this mission"} <Icon name="arrow" size={18} />
+          </Link>
         </article>
 
-        {/* Scam Spotter Assessment Card */}
-        <article className="glass-card" style={{ position: "relative", minHeight: "200px", opacity: 0.85 }}>
-          <span className="card-badge" style={{ background: "var(--border)", color: "var(--text-secondary)" }}>
-            COMING SOON
-          </span>
-          <p className="card-label">SCAM DETECTION QUIZ</p>
-          <h3 className="card-value" style={{ fontSize: "28px" }}>
-            Coming soon
-          </h3>
-          <p className="card-desc" style={{ marginTop: "12px" }}>
-            Check your accuracy at spotting phishing links, fake QR codes, and SMS scams.
-          </p>
-          <div style={{ marginTop: "20px" }}>
-            <span className="secondary-btn" style={{ fontSize: "13px", fontWeight: "600", opacity: 0.5, cursor: "not-allowed" }}>
-              Take Assessment →
-            </span>
-          </div>
+        <article className="panel">
+          <h2>Mission checklist</h2>
+          <ul className="completion-list">
+            {missions.map((mission) => {
+              const isDone = state.completed.includes(mission.id);
+              return (
+                <li key={mission.id}>
+                  <span className={isDone ? "dot done" : "dot"} aria-hidden="true">{isDone && <Icon name="check" size={12} />}</span>
+                  <Link to={`/practice/${mission.id}`}>{mission.title}</Link>
+                  <span className="muted">{isDone ? "Complete" : "Not started"}</span>
+                </li>
+              );
+            })}
+          </ul>
         </article>
-
-        {/* Habits Checklist Card */}
-        <article className="glass-card" style={{ position: "relative", minHeight: "200px" }}>
-          <span className="card-badge safe" style={{ background: safetyRating > 50 ? "var(--blue-soft)" : "var(--violet-soft)", color: safetyRating > 50 ? "var(--blue)" : "var(--violet)" }}>
-            {safetyRating > 50 ? "SECURE" : "ADVISORY"}
-          </span>
-          <p className="card-label">HABIT SAFETY SCORE</p>
-          <h3 className="card-value" style={{ fontSize: "28px" }}>
-            {safetyRating}%
-          </h3>
-          <p className="card-desc" style={{ marginTop: "12px" }}>
-            Audit your daily digital security checklist to increase your rating.
-          </p>
-          <div style={{ marginTop: "20px" }}>
-            <Link to="/safety" className="secondary-btn" style={{ fontSize: "13px", fontWeight: "600" }}>
-              Audit checklist →
-            </Link>
-          </div>
-        </article>
-
       </section>
 
-      {/* Suggested next steps */}
-      <section style={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "20px", padding: "40px 32px" }}>
-        <p className="eyebrow">SUGGESTED NEXT STEPS</p>
-        <h2 style={{ fontSize: "24px", marginTop: "8px", fontFamily: "var(--font-sans)", fontWeight: "600" }}>Continue building payment awareness.</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "24px", marginTop: "24px" }}>
-          <div>
-            <h4 style={{ fontSize: "15px", fontWeight: "600", color: "var(--text)" }}>1. Learn Glossary Terms</h4>
-            <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginTop: "8px", lineHeight: "1.5" }}>
-              Review the differences between UPI, IMPS, and 2FA settings to prevent scam traps.
-            </p>
-            <Link to="/learn" style={{ display: "inline-block", marginTop: "12px", color: "var(--primary)", fontSize: "13px", fontWeight: "600" }}>
-              Browse Glossary →
-            </Link>
-          </div>
-          <div>
-            <h4 style={{ fontSize: "15px", fontWeight: "600", color: "var(--text)" }}>2. Verify UPI Receiver Details</h4>
-            <p style={{ fontSize: "13px", color: "var(--text-secondary)", marginTop: "8px", lineHeight: "1.5" }}>
-              Run a mock transfer to practice reading safety guidance details inside the simulator.
-            </p>
-            <Link to="/practice" style={{ display: "inline-block", marginTop: "12px", color: "var(--primary)", fontSize: "13px", fontWeight: "600" }}>
-              Practice Simulator →
-            </Link>
-          </div>
-        </div>
+      <section className="dash-columns">
+        <article className="panel">
+          <h2>Milestones</h2>
+          <ul className="milestones">
+            {achievements.map((item) => (
+              <li key={item.title} className={item.earned ? "earned" : ""}>
+                <span className="dot" aria-hidden="true">{item.earned && <Icon name="check" size={12} />}</span>
+                {item.title}
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="panel">
+          <h2>Recent activity</h2>
+          {state.activities.length ? (
+            <ul className="activity-list">
+              {state.activities.map((item, index) => <li key={`${item.at}-${index}`}>{item.text}</li>)}
+            </ul>
+          ) : (
+            <p className="muted">Nothing yet. Start a mission and it will show up here.</p>
+          )}
+          <button type="button" className="btn btn-quiet" onClick={reset}>Reset progress</button>
+        </article>
       </section>
+
+      <p className="disclaimer">
+        Points and milestones reflect practice activity, not protection from fraud. Browser storage is not a secure database.
+      </p>
+
+      <NextSteps
+        items={[
+          { to: "/shield", icon: "shield", title: "Check a message", text: "Test something you received." },
+          { to: "/threats", icon: "patterns", title: "Explore scam patterns", text: "Fill gaps your missions revealed." },
+          { to: "/recovery", icon: "help", title: "Recovery guidance", text: "Know the steps before you need them.", tone: "urgent" },
+        ]}
+      />
     </main>
   );
 }

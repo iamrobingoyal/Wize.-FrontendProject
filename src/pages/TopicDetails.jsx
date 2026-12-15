@@ -1,56 +1,65 @@
 import { Link, useParams } from "react-router-dom";
 import topics from "../data/topics";
+import PageHeader from "../components/PageHeader";
+import NextSteps from "../components/NextSteps";
+import JourneyStrip from "../components/JourneyStrip";
+import Icon from "../components/Icon";
 
 export default function TopicDetails() {
   const { topicId } = useParams();
-  const topic = topics.find((item) => item.id === topicId);
+  const index = topics.findIndex((item) => item.id === topicId);
+  const topic = topics[index];
 
   if (!topic) {
     return (
-      <main className="topic-details topic-not-found">
-        <p className="eyebrow">TOPIC NOT FOUND</p>
-        <h1>We couldn't find this topic.</h1>
-        <Link to="/learn" className="primary-btn">Back to Learn</Link>
+      <main className="container page narrow">
+        <PageHeader title="Topic not found" lede="We could not find that lesson." back={{ to: "/learn", label: "All lessons" }} />
       </main>
     );
   }
 
+  const nextTopic = topics[index + 1];
+
   return (
-    <main className="topic-details">
-      <Link to="/learn" className="back-link">← Back to topics</Link>
-      <section className="topic-hero">
-        <span className="large-topic-number">{topic.number}</span>
-        <p className="eyebrow">DIGITAL PAYMENT FUNDAMENTALS</p>
-        <h1>{topic.title}</h1>
-        <p>{topic.description}</p>
+    <main className="container page narrow">
+      <JourneyStrip current="learn" />
+      <PageHeader title={topic.title} lede={topic.description} back={{ to: "/learn", label: "All lessons" }}>
+        <p className="meta-line">Lesson {topic.number} of {String(topics.length).padStart(2, "0")}</p>
+      </PageHeader>
+
+      <section className="lesson-block">
+        <h2>What to know</h2>
+        <ul className="points">
+          {topics[index].points.map((point) => (
+            <li key={point}><Icon name="check" size={18} /><span>{point}</span></li>
+          ))}
+        </ul>
       </section>
 
-      <section className="topic-info-grid">
-        <div className="key-points">
-          <p className="eyebrow">KEY POINTS</p>
-          <h2>What you should know.</h2>
-          <div className="points-list">
-            {topic.points.map((point, index) => (
-              <div className="point-item" key={point}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{point}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <aside className="example">
+        <h2>A simple situation</h2>
+        <p>{topic.example}</p>
+      </aside>
 
-        <div className="example-card">
-          <p className="eyebrow">PRACTICAL EXAMPLE</p>
-          <div className="example-icon">✦</div>
-          <h3>A simple situation</h3>
-          <p>{topic.example}</p>
-        </div>
+      <section className="lesson-next">
+        {nextTopic ? (
+          <Link to={`/learn/${nextTopic.id}`} className="btn btn-primary">
+            Next lesson: {nextTopic.title} <Icon name="arrow" size={18} />
+          </Link>
+        ) : (
+          <Link to="/practice" className="btn btn-primary">
+            Try a practice mission <Icon name="arrow" size={18} />
+          </Link>
+        )}
+        <Link to="/learn" className="btn btn-secondary">All lessons</Link>
       </section>
 
-      <section className="topic-next">
-        <p>Continue exploring Wize</p>
-        <Link to="/learn">View all topics →</Link>
-      </section>
+      <NextSteps
+        items={[
+          { to: "/shield", icon: "shield", title: "Check a message", text: "Test something you received." },
+          { to: "/practice", icon: "practice", title: "Practice missions", text: "Rehearse the decision." },
+        ]}
+      />
     </main>
   );
 }

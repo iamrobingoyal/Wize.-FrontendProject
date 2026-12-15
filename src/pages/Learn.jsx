@@ -1,34 +1,37 @@
 import { Link } from "react-router-dom";
 import topics from "../data/topics";
+import PageHeader from "../components/PageHeader";
+import NextSteps from "../components/NextSteps";
+import JourneyStrip from "../components/JourneyStrip";
+import Icon from "../components/Icon";
 
 export default function Learn() {
   return (
-    <main className="learn-page">
-      <section className="learn-header">
-        <p className="eyebrow">LEARN WITH WIZE</p>
-        <h1>Understand the basics<br />of digital payments.</h1>
-        <p>Choose a topic and explore it through simple explanations, important points and practical examples.</p>
+    <main className="container page">
+      <JourneyStrip current="learn" />
+      <PageHeader
+        title="Learn the basics"
+        lede="Step two: understand UPI, wallets, OTPs and QR codes so a scam does not feel like a new language. Then practise the pause."
+      />
+
+      <section className="topic-grid">
+        {topics.map((topic) => (
+          <Link to={`/learn/${topic.id}`} className="topic-card" key={topic.id}>
+            <span className="topic-num">{topic.number}</span>
+            <h2>{topic.title}</h2>
+            <p>{topic.shortDescription}</p>
+            <span className="card-link">Read lesson <Icon name="arrow" size={16} /></span>
+          </Link>
+        ))}
       </section>
 
-      <section className="topics-section">
-        <div className="topics-title-row">
-          <h2>Choose a topic</h2>
-          <span>{topics.length} topics available</span>
-        </div>
-
-        <div className="topics-grid">
-          {topics.map((topic) => (
-            <Link to={`/learn/${topic.id}`} className="topic-card" key={topic.id}>
-              <div className="topic-card-top">
-                <span className="topic-number">{topic.number}</span>
-                <span className="topic-arrow">→</span>
-              </div>
-              <h3>{topic.title}</h3>
-              <p>{topic.shortDescription}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <NextSteps
+        title="Put it into practice"
+        items={[
+          { to: "/practice", icon: "practice", title: "Practice missions", text: "Apply what you learned to realistic situations." },
+          { to: "/safety", icon: "check", title: "Safety habits", text: "Five habits to check yourself against." },
+        ]}
+      />
     </main>
   );
 }

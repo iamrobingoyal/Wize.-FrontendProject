@@ -2,66 +2,47 @@ import { Link } from "react-router-dom";
 
 export default function Footer() {
   return (
-    <footer className="footer" id="site-footer">
-      <div className="footer-container">
-        
-        {/* Column 1: About Us */}
-        <div className="footer-column">
-          <h4>About Us</h4>
-          <div className="footer-brand" style={{ marginTop: "12px" }}>
-            <span className="brand-logo-text">
-              Wize<span className="brand-dot">.</span>
-            </span>
-          </div>
-          <p className="footer-tagline" style={{ marginTop: "8px" }}>
-            Wize is an interactive learning platform designed to demystify digital finance, teach scam defense, and build confidence through hands-on practice. We empower everyday users to transact safely.
+    <footer className="site-footer">
+      <div className="container footer-grid">
+        <div className="footer-about">
+          <Link to="/" className="wordmark">
+            <span className="wordmark-mark" aria-hidden="true">W</span>
+            Wize
+          </Link>
+          <p>
+            A training ground for UPI, QR, wallet and OTP safety. Check a message,
+            practise the pause, recover if something already went wrong. Not a bank.
+            Not a payment app.
           </p>
         </div>
 
-        {/* Column 2: Navigation */}
-        <div className="footer-column">
-          <h4>Navigation</h4>
-          <ul className="footer-links">
-            <li><Link to="/">Home</Link></li>
-            <li><Link to="/learn">Glossary</Link></li>
-            <li><Link to="/safety">Safety Habits</Link></li>
-            <li><Link to="/practice">Simulator</Link></li>
-          </ul>
-        </div>
+        <nav className="footer-col" aria-label="Open now">
+          <h2>Open now</h2>
+          <Link to="/shield">Check a message</Link>
+          <Link to="/learn">Lessons</Link>
+          <Link to="/threats">Scam patterns</Link>
+          <Link to="/resources/updates">CyberDost updates</Link>
+          <Link to="/recovery" className="footer-strong">Recovery guidance</Link>
+        </nav>
 
-        {/* Column 3: Topics */}
-        <div className="footer-column">
-          <h4>Topics</h4>
-          <ul className="footer-links">
-            <li><Link to="/learn/upi-payments">UPI Payments</Link></li>
-            <li><Link to="/learn/digital-wallets">Mobile Wallets</Link></li>
-            <li><Link to="/learn/otp-pin-safety">OTP & PIN Safety</Link></li>
-            <li><Link to="/learn/qr-payments">QR Code Safety</Link></li>
-          </ul>
-        </div>
+        <nav className="footer-col" aria-label="With a profile">
+          <h2>With a profile</h2>
+          <Link to="/practice">Practice missions</Link>
+          <Link to="/dashboard">Your progress</Link>
+          <Link to="/safety">Safety habits</Link>
+          <Link to="/signup">Create a profile</Link>
+        </nav>
 
-        {/* Column 4: Security Advisory */}
-        <div className="footer-column">
-          <h4>Platform Notice</h4>
-          <div className="footer-advisory-panel">
-            <h5>
-              <span>🛡️</span> Literacy Sandbox
-            </h5>
-            <p>
-              Wize is an educational simulator designed to practice safety habits. We do not process real financial transactions, money, or real bank credentials.
-            </p>
-          </div>
+        <div className="footer-col">
+          <h2>If money has gone</h2>
+          <a href="tel:1930" className="footer-strong">Call 1930</a>
+          <a href="https://cybercrime.gov.in/" target="_blank" rel="noreferrer">cybercrime.gov.in</a>
+          <Link to="/recovery">Step-by-step guidance</Link>
         </div>
-
       </div>
 
-      {/* Footer Bottom bar */}
-      <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Wize. Built for confident digital learning ♥</p>
-        <div className="footer-bottom-links">
-          <Link to="/learn">Get Started</Link>
-          <Link to="/practice">Sandbox Mode</Link>
-        </div>
+      <div className="container footer-base">
+        <p>© {new Date().getFullYear()} Wize. Nothing you type here is uploaded, and no real payments are made.</p>
       </div>
     </footer>
   );
