@@ -1,0 +1,114 @@
+:root {
+  /* Tara-inspired Palette - Light (Default) */
+  --bg-primary: #f8f8f8;
+  --bg-secondary: #f1f2f4;
+  --bg-surface: #ffffff;
+  --bg-muted: #e5e7eb;
+  --bg-hero: #f8f8f8;
+  --bg-hero-visual: linear-gradient(180deg, #eef1f6 0%, #e6f3e9 100%);
+  --bg-why: #ffffff;
+  --text-primary: #0a0a0a;
+  --text-secondary: #5a5a5a;
+  --text-muted: #9ca3af;
+  --brand-primary: #0a0a0a;
+  --brand-primary-hover: #262626;
+  --brand-dark: #0a0a0a;
+  --brand-ticker: #0a0a0a;
+  --brand-banner: linear-gradient(135deg, #c3edce 0%, #f8c7c9 100%);
+  --brand-em: #0a0a0a;
+  --brand-on-primary: #ffffff;
+
+  /* Soft Pastel Accents */
+  --soft-green: #c3edce;
+  --soft-blue: #eef1f6;
+  --soft-peach: #ffc7c7;
+  --soft-lime: #c3edce;
+  --coral-dot: #ffc7c7;
+  --border-color: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Semantic Colors */
+  --color-error: #ef4444;
+  --bg-error: #fef2f2;
+  --border-error: #fecaca;
+  --color-warning: #805207;
+  --bg-warning: #fefce8;
+  --border-warning: #fde68a;
+  --color-success: #15803d;
+  --bg-success: #dcfce7;
+  --border-success: #bbf7d0;
+  --color-info: #1f4f78;
+  --bg-info: #eff6ff;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', 'Helvetica Neue', system-ui, sans-serif;
+  --font-body: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-serif-accent: 'Space Grotesk', system-ui, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 21px 40px rgba(0, 0, 0, 0.04);
+  --shadow-elevated: 0 24px 48px rgba(0, 0, 0, 0.08);
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --header-height: 66px;
+  --font-scale: 1;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 320ms;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #0a0a0a;
+  --bg-secondary: #141414;
+  --bg-surface: #171717;
+  --bg-muted: #262626;
+  --bg-hero: #0a0a0a;
+  --bg-hero-visual: linear-gradient(180deg, #171717 0%, #14241b 100%);
+  --bg-why: #111111;
+  --text-primary: #fafafa;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --brand-primary: #fafafa;
+  --brand-primary-hover: #e5e5e5;
+  --brand-dark: #fafafa;
+  --brand-ticker: #171717;
+  --brand-banner: linear-gradient(135deg, #1a3324 0%, #331c1e 100%);
+  --brand-em: #c3edce;
+  --brand-on-primary: #0a0a0a;
+
+  --soft-green: #162e20;
+  --soft-blue: #1a1f29;
+  --soft-peach: #301a1c;
+  --soft-lime: #c3edce;
+  --border-color: #262626;
+  --border-strong: #404040;
+
+  --color-error: #f87171;
+  --bg-error: #3a1d1d;
+  --border-error: #6e3535;
+  --color-warning: #fbbf24;
+  --bg-warning: #382b14;
+  --border-warning: #6b5122;
+  --color-success: #4ade80;
+  --bg-success: #143320;
+  --border-success: #255c39;
+  --color-info: #60a5fa;
+  --bg-info: #172536;
+
+  --shadow-subtle: 0 21px 40px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 24px 48px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}

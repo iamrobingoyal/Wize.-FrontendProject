@@ -1,34 +1,150 @@
-# Wize — a little pause can make a big difference
+# Wize — Digital Financial Safety Companion
 
-Wize is a digital payment safety learning app, rebuilt from the supplied Wize project for Front End Engineering-II. Its problem: fraudsters use urgency, impersonation and confusing payment requests to make people act before checking. Its solution: help people inspect suspicious messages, learn patterns, practise decisions in fictional scenarios, and find next steps after an incident.
+> **Primary Tagline:** *Digital duniya. Ab bina darr ke.*  
+> **Supporting Tagline:** *Digital duniya mein, aapke saath.*
 
-## Run locally
+Wize is a calm, accessible, editorial-style frontend web application built for the **Front End Engineering-II (`25CSE0203`)** academic course. It helps first-time digital payment users, elderly family members, students, and households understand digital payments, inspect suspicious messages, practise realistic fraud scenarios safely, and access official emergency help without fear or judgment.
 
-Requires Node.js 22 or later. From this directory:
+---
 
-```sh
-npm ci
-npm run dev
+## 1. Problem Statement & Target Audience
+
+Many users adopt UPI, QR payments, and mobile banking before feeling confident about how payment authorization, OTPs, collect requests, and phishing links work. Existing educational portals often feel either overly technical or gamified with badges and streaks.
+
+Wize addresses this by combining:
+- **Guided digital literacy** (*Wize Academy* + 6 realistic fictional simulations)
+- **Practical suspicious-message inspection** (*Wize Shield*)
+- **Accessible text and voice Q&A** (*Wize Saathi*)
+- **Always-public emergency action steps** (*Wize Help* — Helpline `1930` & `cybercrime.gov.in`)
+
+**Target audience:** First-time digital payment users, people with limited digital literacy, elderly users, students, and families.
+
+---
+
+## 2. Implemented Features
+
+- **Guest & Registered Homepages:** Guided entry (`Home.jsx`) tailored to guests vs. signed-in learners ("Namaste, [First Name]").
+- **Wize Academy (`Seekhiye apni raftaar se.`):**
+  - 7 complete modules (`Digital Payment Basics`, `Understanding UPI`, `PIN and OTP Safety`, `QR Code Safety`, `Recognising Online Fraud`, `Safe Online Transactions`, `What to Do After Fraud`).
+  - Public guest preview + interactive 5-minute introductory demo (`/academy/demo`).
+  - Search, category filtering, completion status filtering, and derived completion progress.
+- **6 Interactive Practice Simulations:**
+  1. Fictional UPI Payment Request (Decline / Verify / Approve outcomes)
+  2. Suspicious SMS Phrase Inspector
+  3. OTP & PIN Caller Conversation
+  4. QR Code Marketplace Refund Trap
+  5. Customer Support Impersonation (Branching Chat)
+  6. Phishing Lookalike Website Preview (no real credential form)
+- **Wize Shield (`Pehle samjho, phir bharosa karo.`):**
+  - Rule-based local detector across 10 scam categories (urgency, OTP/PIN, fake KYC, collect requests, refund scams, QR traps, impersonation, suspicious links, fake prizes, remote-access apps) with English & Hinglish cues.
+  - Strictly enforces 2 complimentary guest scans persisted in `localStorage` + cross-tab `storage` sync, prompting a friendly registration modal on the 3rd attempt while preserving pending input across authentication.
+  - Unlimited local analyses for registered users with privacy-conscious metadata history (raw sensitive messages are not persisted by default).
+- **Wize Saathi (`Aap poochiye, hum samjhayenge.`):**
+  - Floating accessible drawer available across all routes.
+  - Integrates a keyless public REST knowledge lookup (`fetch` + `AbortController` timeout + rate-limit/error handling + retry) paired with curated built-in safety guidance.
+  - Browser `SpeechRecognition` / `webkitSpeechRecognition` voice input and `speechSynthesis` read-aloud playback with clean fallbacks.
+- **Wize Help (`Ghabraiye mat, hum aapke saath hain.`):**
+  - Always publicly accessible emergency guide with direct `tel:1930` call action and `https://cybercrime.gov.in` link.
+- **My Wize Account (`/account`):**
+  - Nested account overview, searchable/filterable/sortable/paginated scan history CRUD (rename labels, delete individual/all records), learning & activity history, profile settings, and learning reset confirmations.
+- **Global Accessibility System:**
+  - `90%`, `100%`, `110%`, `125%`, `150%` root `rem` font scaling, Light / Dark / System theme switching, Clear English / Hinglish copy toggle, reduced-motion preference, skip-to-content link, keyboard-accessible modals/tabs/menus, and ARIA live announcements.
+
+---
+
+## 3. Technology Stack & Syllabus Compliance (`25CSE0203`)
+
+| Technology | Role in Wize | Syllabus Alignment |
+| :--- | :--- | :--- |
+| HTML5 & CSS3 | Semantic landmarks, CSS variables, Grid, Flexbox, responsive media queries | Yes |
+| JavaScript ES6+ | Modular services, detection rules, async/await, Web Crypto demo auth | Yes |
+| React JS (JSX) | Functional components, hooks (`useState`, `useEffect`, `useRef`, `useMemo`, `useCallback`, custom hooks), `React.lazy` & `Suspense`, `ErrorBoundary` | Yes |
+| Vite | Development server and production bundle optimization | Yes |
+| React Router DOM | Public, protected, guest, dynamic, and nested routing + 404 fallback | Yes |
+| Context API | `AuthContext`, `AccessibilityContext`, `AssistantContext`, `ToastContext` | Yes |
+| Redux Toolkit & React Redux | `learningSlice`, `scanSlice`, `activitySlice`, memoized derived selectors | Yes |
+| Fetch API & Browser APIs | Public REST lookup, `localStorage`, `sessionStorage`, `SpeechRecognition`, `speechSynthesis` | Yes |
+| Jest & React Testing Library | Unit, integration, and UI component tests with mocked APIs/speech | Yes |
+| Vercel | Production static deployment with SPA route rewrites (`vercel.json`) | Yes |
+
+> **Presentation library note:** `motion` (Framer Motion) is included for subtle, `prefers-reduced-motion`-aware scroll choreography and transitions. Icons and toasts remain lightweight custom inline SVGs and React ARIA live regions without external icon/toast dependencies.
+
+---
+
+## 4. Installation, Commands & Environment Configuration
+
+### Prerequisites
+- Node.js 18+ and npm 9+
+
+### Setup
+```bash
+npm install
 ```
 
-Open the local address printed in the terminal. `npm run verify` runs Jest and React Testing Library, Oxlint and the production build. `npm run preview` serves the production build after `npm run build`.
+### Environment Variables
+Copy `.env.example` to `.env` if you wish to customize the public knowledge REST base URL:
+```env
+VITE_PUBLIC_KNOWLEDGE_API_URL=https://en.wikipedia.org/api/rest_v1/page/summary
+VITE_APP_NAME=Wize
+```
+> **Security Rule:** Never place private API keys or credentials inside `VITE_*` variables.
 
-## Features and limitations
+### Scripts
+- `npm run dev` — Start Vite development server
+- `npm run test` — Run Jest + React Testing Library test suite
+- `npm run lint` — Run ESLint checks across the codebase
+- `npm run build` — Build production bundle into `dist/`
+- `npm run preview` — Preview the production build locally
+- `npm run verify` — Run `npm test && npm run lint && npm run build`
 
-- **Message check:** local explainable rules show matching phrases and a weighted signal score. These include selected KYC pressure, digital-arrest, app-installation, task-deposit and QR-refund phrases in English plus limited Hindi and Hinglish patterns. They do not understand language generally; even a safe warning can trigger a match. A low score does not establish safety. Do not enter PINs, OTPs, account numbers or other private details. Message text is not sent to the advisory API or saved.
-- **Practice:** six fictional missions give feedback and record unique completion and first-attempt accuracy on this browser. No payments occur. Lessons and the scam-pattern library provide context.
-- **Recovery:** context-specific starting points, a checklist, and links to India's cybercrime portal and helpline. Follow official advice; outcomes are not guaranteed.
-- **CyberDost updates:** `/resources/updates` displays recent videos from [CyberDost I4C](https://www.youtube.com/channel/UCwNX6q3b_9mtKldvGoZZ7Gw), the Indian Cyber Crime Coordination Centre's cyber-safety awareness initiative. YouTube's public Atom feed is converted to JSON by RSS2JSON; the feed needs internet access, may be delayed or rate-limited, and is not an exhaustive feed of official scam alerts. Videos can include general safety and events. Search and the suggested topic buttons apply only to the returned items; results are keyword matches, not a classification of videos.
-- **Local profile:** name and email are stored on this browser to distinguish progress. There is no server, password, secure account, or identity verification. Anyone with access to this browser can open a profile by entering the same email; do not store sensitive data here. Storage may be cleared by the browser. Older profiles created with a generated ID may not map to the new email-based ID.
+---
 
-## Architecture
+## 5. Architecture Overview
 
-React functional components and JSX compose pages and shared components. React Router provides dynamic routes (`/practice/:scenarioId` and `/learn/:topicId`) and nested routing (`/resources/updates`). Context provides local profile and display preferences; Redux Toolkit owns practice progress and the current checker result. `useState` controls forms, `useEffect` manages network and subscriptions, `useMemo` derives filtered results, `useCallback` handles refresh, and `useRef` supports the display menu. The fetch service uses async/await, checks HTTP errors and cancels requests on unmount. Vite builds route-level lazy-loaded chunks.
+### Routing Structure (`src/routes/AppRoutes.jsx`)
+- **Public:** `/`, `/shield`, `/academy`, `/academy/demo`, `/help`, `*` (404)
+- **Guest-only (`GuestRoute`):** `/login`, `/signup`
+- **Protected (`ProtectedRoute`):** `/onboarding`, `/academy/:moduleId`, `/academy/:moduleId/lesson/:lessonId`, `/academy/:moduleId/simulation`, `/account`, `/account/history`, `/account/settings`
 
-## Deployment and submission
+### State Partitioning
+- **Context API:** Authentication session (`AuthContext`), global accessibility preferences (`AccessibilityContext`), floating Saathi panel state (`AssistantContext`), and live toast notifications (`ToastContext`).
+- **Redux Toolkit:** Persistent learning progress (`learningSlice`), privacy-safe scan records (`scanSlice`), and activity log (`activitySlice`) hydrated per immutable `userId` on login and cleared cleanly on logout.
+- **Local State:** Controlled form values, validation errors, search queries, modal/drawer open states, active simulation choices, and pagination page state.
 
-`vercel.json` and `netlify.toml` configure SPA fallbacks. Connect the repository to a hosting provider, deploy the `dist` build, and check nested routes on the real host. `.github/workflows/verify.yml` runs verification on pushes and pull requests. The team must create/use its own GitHub repository, record real contributions and commits, and confirm the deployment. No invented semester history or marks are provided.
+### Syllabus Outcome Mapping (`CLO01`–`CLO06`)
+- **CLO01 (Responsive & Accessible UI):** Mobile-first CSS Grid/Flexbox, dark/light themes, 90%–150% font scaling, keyboard focus management, skip link.
+- **CLO02 (ES6+, Browser Storage & Browser APIs):** Versioned `storageService.js` with JSON recovery, cross-tab `storage` sync, `SpeechRecognition`, `speechSynthesis`.
+- **CLO03 (React Components, Hooks & Protected Routing):** Custom hooks (`useAuth`, `useAccessibility`, `useDebounce`, `useSpeechRecognition`, `useSpeechSynthesis`), `ProtectedRoute` with validated redirect restoration.
+- **CLO04 (Context API, Redux Toolkit & Reusable Architecture):** Clean separation of Auth/Accessibility Contexts from Redux learning/scan/activity slices and reusable simulation/UI components.
+- **CLO05 (REST API Integration & CRUD):** `assistantService.js` Fetch + `AbortController` integration; My Wize scan history create, read, rename (update), and delete (CRUD) with search, filter, sort, and **accessible pagination** (chosen intentionally over infinite scrolling so keyboard and screen-reader users can reach the footer and navigate predictably).
+- **CLO06 (Testing, Optimization & Deployment):** Jest + RTL unit/integration/UI suites, `React.lazy`/`Suspense` route splitting, `vercel.json` SPA routing.
 
-The production dependency audit reported zero vulnerabilities at the time of development. The development-only Jest dependency tree reports moderate advisories; review `npm audit` before submission.
+---
 
-See [EVALUATION-GUIDE.md](EVALUATION-GUIDE.md) for a demo script and viva preparation.
+## 6. Deployment on Vercel
+
+1. Push the repository to GitHub (ensure `node_modules/`, `dist/`, `.env` remain excluded by `.gitignore`).
+2. Import the repository in Vercel with framework preset **Vite**, build command `npm run build`, and output directory `dist`.
+3. `vercel.json` includes `"rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]` so refreshing nested routes such as `/academy/understanding-upi` or `/account/history` serves the SPA cleanly without server-side 404 errors.
+
+---
+
+## 7. Disclosures, Privacy & Known Limitations
+
+1. **Academic Demonstration Authentication:** Accounts are stored locally in browser `localStorage` (`wize_v1_accounts`). Passwords are never saved in plaintext (derived via browser Web Crypto PBKDF2 with random salt when `crypto.subtle` is available, with a labeled demonstration fallback in unsupported test contexts). Browser-only authentication does not provide server-grade security.
+2. **Browser-Local Guest Scan Limit:** The 2-scan guest limit in Wize Shield is enforced via `localStorage` (`wize_v1_guest_scans`) and synchronized across open tabs. Clearing browser storage or switching browsers/incognito sessions resets the local counter.
+3. **External REST API Behavior:** Wize Saathi uses the keyless public Wikipedia REST Summary API (`fetch`) for optional concept context alongside Wize's curated local safety knowledge base. Because private LLM API keys cannot be safely hidden in a frontend-only app, Wize Saathi clearly labels local answers as *Built-in Wize Guidance* rather than pretending to be a proprietary LLM.
+4. **Privacy Considerations:** Wize Shield warns users never to enter real OTPs, PINs, or account numbers. For signed-in users, scan history stores only metadata (category label, date, risk summary) rather than complete raw suspicious messages.
+5. **Browser Speech APIs:** Voice recognition (`SpeechRecognition` / `webkitSpeechRecognition`) and speech synthesis availability vary by browser and OS; text input and visual guidance always remain available.
+
+---
+
+## 8. Third-Party Library Acknowledgments
+
+- [React](https://react.dev/) & [React DOM](https://react.dev/)
+- [React Router](https://reactrouter.com/)
+- [Redux Toolkit](https://redux-toolkit.js.org/) & [React Redux](https://react-redux.js.org/)
+- [Motion (Framer Motion)](https://motion.dev/)
+- [Vite](https://vite.dev/)
+- [Jest](https://jestjs.io/) & [React Testing Library](https://testing-library.com/)
+- [Google Fonts](https://fonts.google.com/) (`Space Grotesk`, `Inter`, `Noto Sans Devanagari`)

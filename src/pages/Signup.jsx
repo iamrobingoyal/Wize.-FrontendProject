@@ -1,61 +1,154 @@
-import { useState } from "react";
-import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import Field from "../components/Field";
-import Icon from "../components/Icon";
-import { unlocks } from "../data/product";
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth.js';
+import { useAccessibility } from '../hooks/useAccessibility.js';
+import { useToast } from '../components/common/ToastContext.jsx';
+import { Input } from '../components/common/Input.jsx';
+import { PasswordInput } from '../components/common/PasswordInput.jsx';
+import { FormError } from '../components/common/FormError.jsx';
+import { Button } from '../components/common/Button.jsx';
+import { AlertTriangleIcon } from '../components/common/Icons.jsx';
+import { isSafeInternalPath } from '../utils/validation.js';
 
-export default function Signup({ user, setUser }) {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [errors, setErrors] = useState({});
-  const navigate = useNavigate();
+export function Signup() {
+  const { signup } = useAuth();
+  const { t } = useAccessibility();
+  const { showToast } = useToast();
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const validate = () => {
-    const tempErrors = {};
-    if (!name.trim()) tempErrors.name = "Full name is required";
-    if (!email) tempErrors.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(email)) tempErrors.email = "Please enter a valid email address";
-    setErrors(tempErrors);
-    return Object.keys(tempErrors).length === 0;
-  };
+  const intendedFrom = isSafeInternalPath(location.state?.from) ? location.state.from : '/';
 
-  if (user) return <Navigate to={location.state?.from?.pathname || "/practice"} replace />;
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [acknowledgedDemo, setAcknowledgedDemo] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setUser({ id: `local-${email.trim().toLowerCase()}`, name: name.trim(), email: email.trim().toLowerCase() });
-    navigate(location.state?.from?.pathname || "/practice");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setFieldErrors({});
+    setFormError('');
+
+    try {
+      const result = await signup({
+        fullName,
+        email,
+        password,
+        confirmPassword,
+        acknowledgedDemo,
+      });
+
+      if (!result.ok) {
+        setFieldErrors(result.fieldErrors || {});
+        setFormError(result.formError || '');
+        return;
+      }
+
+      showToast('Account created! Let us personalise your Wize experience.');
+      navigate('/onboarding', {
+        replace: true,
+        state: isSafeInternalPath(intendedFrom) ? { from: intendedFrom } : undefined,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <main className="container auth-page">
-      <div className="auth-split">
-        <aside className="auth-story">
-          <span className="eyebrow">Free local profile</span>
-          <h1>Train the pause. Keep the score.</h1>
-          <p>
-            Create a profile so practice missions and habits stay on this browser.
-            This is not a secure account; anyone using this browser can open your local profile.
+    <section className="page-section">
+      <div className="container" style={{ maxWidth: '34rem' }}>
+        <div className="surface-card reveal-section">
+          <span className="section-eyebrow">Free Account</span>
+          <h1 style={{ fontSize: '1.85rem', marginBottom: '0.45rem' }}>{t('auth.signupTitle')}</h1>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+            {t('auth.signupTagline')}
           </p>
-          <ul className="gate-unlocks">
-            {unlocks.map((item) => (
-              <li key={item}><Icon name="check" size={18} />{item}</li>
-            ))}
-          </ul>
-        </aside>
-        <section className="auth-card">
-          <h2>Create your profile</h2>
-          <p className="lede">Takes a minute. Then you land in the first mission.</p>
-          <form onSubmit={handleSubmit} noValidate>
-            <Field id="name" label="Full name" type="text" autoComplete="name" placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />
-            <Field id="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
-            <button type="submit" className="btn btn-primary btn-block">Create profile</button>
+
+          {formError && (
+            <div className="status-banner status-banner--error" style={{ marginBottom: '1.25rem' }} role="alert">
+              <AlertTriangleIcon size={18} />
+              <span>{formError}</span>
+            </div>
+          )}
+
+          <form className="form-stack" onSubmit={handleSubmit} noValidate>
+            <Input
+              label="Full name"
+              type="text"
+              name="fullName"
+              autoComplete="name"
+              placeholder="e.g., Aarav Sharma"
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              error={fieldErrors.fullName}
+            />
+
+            <Input
+              label="Email address"
+              type="email"
+              name="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={fieldErrors.email}
+            />
+
+            <PasswordInput
+              label="Password"
+              name="password"
+              autoComplete="new-password"
+              hint="Minimum 8 characters with at least 1 letter and 1 number."
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              error={fieldErrors.password}
+            />
+
+            <PasswordInput
+              label="Confirm password"
+              name="confirmPassword"
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              error={fieldErrors.confirmPassword}
+            />
+
+            <div className="form-field">
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={acknowledgedDemo}
+                  onChange={(e) => setAcknowledgedDemo(e.target.checked)}
+                />
+                <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+                  I understand this is a local browser-based demonstration account (no real bank or server authentication).
+                </span>
+              </label>
+              <FormError message={fieldErrors.acknowledgedDemo} />
+            </div>
+
+            <Button type="submit" fullWidth disabled={isSubmitting}>
+              {isSubmitting ? 'Creating account...' : 'Create Free Account'}
+            </Button>
           </form>
-          <p className="auth-switch">Already have a profile? <Link to="/login" state={{ from: location.state?.from }}>Log in</Link></p>
-        </section>
+
+          <p style={{ marginTop: '1.25rem', marginBottom: 0, fontSize: '0.93rem', color: 'var(--text-secondary)' }}>
+            Already have a Wize account?{' '}
+            <Link to="/login" state={location.state}>
+              Sign in here
+            </Link>
+          </p>
+        </div>
       </div>
-    </main>
+    </section>
   );
 }
+
+export default Signup;

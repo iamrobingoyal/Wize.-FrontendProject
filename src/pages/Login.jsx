@@ -1,60 +1,123 @@
-import { useState } from "react";
-import { Link, Navigate, useNavigate, useLocation } from "react-router-dom";
-import Field from "../components/Field";
-import Icon from "../components/Icon";
-import { unlocks } from "../data/product";
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../hooks/useAuth.js';
+import { useAccessibility } from '../hooks/useAccessibility.js';
+import { useToast } from '../components/common/ToastContext.jsx';
+import { Input } from '../components/common/Input.jsx';
+import { PasswordInput } from '../components/common/PasswordInput.jsx';
+import { Button } from '../components/common/Button.jsx';
+import { AlertTriangleIcon } from '../components/common/Icons.jsx';
+import { isSafeInternalPath } from '../utils/validation.js';
 
-export default function Login({ user, setUser }) {
-  const [email, setEmail] = useState("");
-  const [errors, setErrors] = useState({});
-  const navigate = useNavigate();
+export function Login() {
+  const { login } = useAuth();
+  const { t } = useAccessibility();
+  const { showToast } = useToast();
   const location = useLocation();
-  const from = location.state?.from?.pathname || "/practice";
-  if (user) return <Navigate to={from} replace />;
+  const navigate = useNavigate();
 
-  const validate = () => {
-    const tempErrors = {};
-    if (!email) tempErrors.email = "Email is required";
-    else if (!/\S+@\S+\.\S+/.test(email)) tempErrors.email = "Please enter a valid email address";
-    setErrors(tempErrors);
-    return Object.keys(tempErrors).length === 0;
-  };
+  const intendedFrom = isSafeInternalPath(location.state?.from) ? location.state.from : '/';
+  const redirectReason = location.state?.reason || '';
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!validate()) return;
-    const localPart = email.split("@")[0].replace(/[._-]+/g, " ").trim();
-    const name = localPart.replace(/\b\w/g, (letter) => letter.toUpperCase()) || "Learner";
-    setUser({ id: `local-${email.trim().toLowerCase()}`, name, email: email.trim().toLowerCase() });
-    navigate(from, { replace: true });
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [formError, setFormError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setFieldErrors({});
+    setFormError('');
+
+    try {
+      const result = await login({ email, password });
+      if (!result.ok) {
+        setFieldErrors(result.fieldErrors || {});
+        setFormError(result.formError || '');
+        return;
+      }
+
+      showToast(`Namaste, ${result.user.fullName.split(' ')[0]}! Welcome back.`);
+
+      if (!result.user.onboardingCompleted) {
+        navigate('/onboarding', {
+          replace: true,
+          state: isSafeInternalPath(intendedFrom) ? { from: intendedFrom } : undefined,
+        });
+      } else {
+        navigate(intendedFrom, { replace: true });
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <main className="container auth-page">
-      <div className="auth-split">
-        <aside className="auth-story">
-          <span className="eyebrow">Your training profile</span>
-          <h1>Pick up where the pause lives.</h1>
-          <p>
-            A local profile unlocks the parts of Wize that remember you: missions, accuracy and habits.
-            Checking a message and recovery stay free.
+    <section className="page-section">
+      <div className="container" style={{ maxWidth: '32rem' }}>
+        <div className="surface-card reveal-section">
+          <span className="section-eyebrow">Wize Account</span>
+          <h1 style={{ fontSize: '1.85rem', marginBottom: '0.45rem' }}>{t('auth.loginTitle')}</h1>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+            {t('auth.signupTagline')}
           </p>
-          <ul className="gate-unlocks">
-            {unlocks.map((item) => (
-              <li key={item}><Icon name="check" size={18} />{item}</li>
-            ))}
-          </ul>
-        </aside>
-        <section className="auth-card">
-          <h2>Log in</h2>
-          <p className="lede">Enter the email you used on this browser. This is a local profile, not a secure login.</p>
-          <form onSubmit={handleSubmit} noValidate>
-            <Field id="email" label="Email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
-            <button type="submit" className="btn btn-primary btn-block">Log in and continue</button>
+
+          {redirectReason && (
+            <div className="status-banner status-banner--info" style={{ marginBottom: '1.25rem' }} role="status">
+              <span>{redirectReason}</span>
+            </div>
+          )}
+
+          {formError && (
+            <div className="status-banner status-banner--error" style={{ marginBottom: '1.25rem' }} role="alert">
+              <AlertTriangleIcon size={18} />
+              <span>{formError}</span>
+            </div>
+          )}
+
+          <form className="form-stack" onSubmit={handleSubmit} noValidate>
+            <Input
+              label="Email address"
+              type="email"
+              name="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              error={fieldErrors.email}
+            />
+
+            <PasswordInput
+              label="Password"
+              name="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              error={fieldErrors.password}
+            />
+
+            <Button type="submit" fullWidth disabled={isSubmitting}>
+              {isSubmitting ? 'Signing in...' : 'Sign In'}
+            </Button>
           </form>
-          <p className="auth-switch">New to Wize? <Link to="/signup" state={{ from: location.state?.from }}>Create a profile</Link></p>
-        </section>
+
+          <p style={{ marginTop: '1.25rem', marginBottom: '0.5rem', fontSize: '0.93rem', color: 'var(--text-secondary)' }}>
+            New to Wize?{' '}
+            <Link to="/signup" state={location.state}>
+              Create a free demonstration account
+            </Link>
+          </p>
+          <p style={{ marginBottom: 0, fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
+            Note: Accounts are stored locally in your browser for academic demonstration.
+          </p>
+        </div>
       </div>
-    </main>
+    </section>
   );
 }
+
+export default Login;

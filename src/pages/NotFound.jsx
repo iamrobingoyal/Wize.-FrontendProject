@@ -1,14 +1,30 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
-export default function NotFound() {
+export function NotFound() {
   return (
-    <main className="container page narrow not-found">
-      <h1>We can’t find that page</h1>
-      <p className="lede">The address may be mistyped, or the page may have moved. These are good places to start.</p>
-      <div className="btn-row">
-        <Link to="/" className="btn btn-primary">Go to the home page</Link>
-        <Link to="/shield" className="btn btn-secondary">Check a message</Link>
+    <section className="page-section">
+      <div className="container" style={{ maxWidth: '38rem' }}>
+        <div className="surface-card" style={{ textAlign: 'center', padding: '2.5rem 1.5rem' }}>
+          <span className="section-eyebrow">Page Not Found (404)</span>
+          <h1>We could not find that page</h1>
+          <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
+            The link may have moved or been mistyped. Let us guide you back to safety.
+          </p>
+          <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link to="/" className="btn btn--primary">
+              Go to Home
+            </Link>
+            <Link to="/shield" className="btn btn--secondary">
+              Open Wize Shield
+            </Link>
+            <Link to="/help" className="btn btn--secondary">
+              Emergency Help
+            </Link>
+          </div>
+        </div>
       </div>
-    </main>
+    </section>
   );
 }
+
+export default NotFound;

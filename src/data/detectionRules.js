@@ -1,0 +1,195 @@
+export const DETECTION_RULES = [
+  {
+    categoryId: 'otp_pin',
+    categoryLabel: 'OTP, PIN, or Credential Request',
+    relatedModuleId: 'pin-otp-safety',
+    relatedSimulationId: 'sim-otp-pin',
+    urgencyWeight: 2,
+    explanation:
+      'Legitimate banks, UPI apps, and government agencies never ask you to share an OTP, UPI PIN, ATM PIN, or CVV over SMS, WhatsApp, or phone calls.',
+    action: 'Never share your OTP, UPI PIN, or password with anyone — even if they claim to be from customer support.',
+    patterns: [
+      /\bshare\s+(?:your\s+)?otp\b/i,
+      /\bsend\s+(?:the\s+)?otp\b/i,
+      /\botp\s+(?:batao|bhejo|do|share)\b/i,
+      /\bupi\s*pin\b/i,
+      /\benter\s+(?:your\s+)?pin\b/i,
+      /\bmpin\b/i,
+      /\bcvv\b/i,
+      /\batm\s*pin\b/i,
+      /\bpin\s+(?:daalo|batao|share)\b/i,
+    ],
+  },
+  {
+    categoryId: 'urgency',
+    categoryLabel: 'Artificial Urgency or Threat',
+    relatedModuleId: 'recognising-fraud',
+    relatedSimulationId: 'sim-suspicious-sms',
+    urgencyWeight: 1,
+    explanation:
+      'Scammers create panic using deadlines like "within 10 minutes" or threats of account blocking so you act without verifying.',
+    action: 'Pause and do not rush. Verify independently using your bank’s official app or printed helpline number.',
+    patterns: [
+      /\baccount\s+(?:will\s+be\s+)?(?:blocked|suspended|frozen|closed)\b/i,
+      /\bimmediately\b/i,
+      /\burgent(?:ly)?\b/i,
+      /\bwithin\s+\d+\s*(?:min|minute|minutes|hour|hours|hr)\b/i,
+      /\blast\s+(?:warning|chance|notice)\b/i,
+      /\btoday\s+only\b/i,
+      /\b(?:turant|abhi)\s+(?:karo|karein|bhejo|verify)\b/i,
+      /\bband\s+ho\s+jayega\b/i,
+      /\bdisconnect(?:ed)?\s+tonight\b/i,
+    ],
+  },
+  {
+    categoryId: 'kyc',
+    categoryLabel: 'Fake KYC / PAN Update',
+    relatedModuleId: 'safe-online-transactions',
+    relatedSimulationId: 'sim-phishing-site',
+    urgencyWeight: 2,
+    explanation:
+      'Fraudulent KYC alerts ask you to update PAN, Aadhaar, or bank details via a link or unknown number.',
+    action: 'Check KYC status only inside your official bank app or by visiting your bank branch.',
+    patterns: [
+      /\b(?:re-?kyc|kyc)\s+(?:update|pending|expired|suspended|verification|verify)\b/i,
+      /\bupdate\s+(?:your\s+)?(?:pan|aadhaar|aadhar|kyc)\b/i,
+      /\bkyc\s+(?:karo|karein|complete)\b/i,
+      /\bpan\s+card\s+(?:update|blocked|link)\b/i,
+    ],
+  },
+  {
+    categoryId: 'qr_scam',
+    categoryLabel: 'QR Code Payment Trap',
+    relatedModuleId: 'qr-code-safety',
+    relatedSimulationId: 'sim-qr-refund',
+    urgencyWeight: 2,
+    explanation:
+      'Scanning a QR code and entering your UPI PIN always sends money out of your account — you never scan a QR code to receive money.',
+    action: 'Refuse to scan any QR code sent to you for refunds, marketplace sales, or prize claims.',
+    patterns: [
+      /\bscan\s+(?:this\s+|the\s+)?qr\b/i,
+      /\bqr\s*(?:code)?\s+(?:to\s+receive|for\s+refund|for\s+payment)\b/i,
+      /\bqr\s+(?:scan\s+karo|se\s+paise)\b/i,
+      /\benter\s+pin\s+(?:after|on)\s+qr\b/i,
+    ],
+  },
+  {
+    categoryId: 'refund_scam',
+    categoryLabel: 'Fake Refund or Cashback Bait',
+    relatedModuleId: 'qr-code-safety',
+    relatedSimulationId: 'sim-qr-refund',
+    urgencyWeight: 2,
+    explanation:
+      'Scammers claim you won cashback or received a mistaken transfer and ask you to approve a request or enter your PIN to "claim" it.',
+    action: 'Remember: receiving money via UPI never requires entering your UPI PIN.',
+    patterns: [
+      /\bclaim\s+(?:your\s+)?(?:refund|cashback|reward)\b/i,
+      /\bapprove\s+(?:to\s+)?(?:receive|get)\s+(?:refund|cashback|money)\b/i,
+      /\bwrongly\s+(?:transferred|credited|sent)\b/i,
+      /\bpaise\s+(?:wapas|return|mile)\b/i,
+      /\brefund\s+(?:pending|approved|link)\b/i,
+    ],
+  },
+  {
+    categoryId: 'payment_request',
+    categoryLabel: 'Suspicious UPI Collect Request',
+    relatedModuleId: 'understanding-upi',
+    relatedSimulationId: 'sim-upi-request',
+    urgencyWeight: 2,
+    explanation:
+      'Unknown "collect" or payment requests ask you to approve an outgoing transfer disguised as receiving funds or paying a small verification fee.',
+    action: 'Decline unexpected UPI collect requests and verify the sender independently.',
+    patterns: [
+      /\bapprove\s+(?:the\s+)?(?:collect|payment|upi)\s*request\b/i,
+      /\baccept\s+(?:payment\s+)?request\b/i,
+      /\bpay\s+(?:rs\.?|₹)?\s*\d+\s+to\s+(?:receive|verify|unlock)\b/i,
+      /\bcollect\s+request\b/i,
+      /\bverification\s+fee\b/i,
+    ],
+  },
+  {
+    categoryId: 'impersonation',
+    categoryLabel: 'Authority or Support Impersonation',
+    relatedModuleId: 'recognising-fraud',
+    relatedSimulationId: 'sim-support-impersonation',
+    urgencyWeight: 2,
+    explanation:
+      'Fraudsters pretend to be bank staff, delivery agents, electricity boards, RBI, or police ("digital arrest") to gain trust or intimidate you.',
+    action: 'Hang up or stop replying. Only use verified official contact numbers from the company’s official website or card back.',
+    patterns: [
+      /\b(?:rbi|reserve\s+bank|cyber\s+cell|police|customs|trai)\b/i,
+      /\bdigital\s+arrest\b/i,
+      /\belectricity\s+(?:bill|board|connection)\b/i,
+      /\bcustomer\s+(?:care|support)\s+(?:executive|officer|number)\b/i,
+      /\bbank\s+(?:manager|officer|helpline)\b/i,
+      /\bparcel\s+(?:seized|customs|illegal)\b/i,
+    ],
+  },
+  {
+    categoryId: 'suspicious_link',
+    categoryLabel: 'Suspicious or Unverified Link',
+    relatedModuleId: 'safe-online-transactions',
+    relatedSimulationId: 'sim-phishing-site',
+    urgencyWeight: 1,
+    explanation:
+      'Shortened URLs, misspelled brand domains, or insecure http:// links in unsolicited messages often lead to fake lookalike websites.',
+    action: 'Do not tap links inside unexpected SMS or WhatsApp messages. Type the official website address directly in your browser.',
+    patterns: [
+      /https?:\/\/[^\s]+/i,
+      /\b(?:bit\.ly|tinyurl\.com|cutt\.ly|rb\.gy|t\.co)\/[^\s]+/i,
+      /\b[a-z0-9-]+\.(?:tk|ml|ga|cf|xyz|top|buzz)\b/i,
+      /\b(?:verify|update|kyc|claim|secure)-[a-z0-9-]+\.[a-z]{2,}\b/i,
+    ],
+  },
+  {
+    categoryId: 'fake_prize',
+    categoryLabel: 'Lottery, Job, or Prize Lure',
+    relatedModuleId: 'recognising-fraud',
+    relatedSimulationId: 'sim-suspicious-sms',
+    urgencyWeight: 2,
+    explanation:
+      'Unsolicited messages promising lottery winnings, easy part-time income, or lucky draws ask for processing fees or bank details.',
+    action: 'Ignore and delete unexpected prize or guaranteed-income offers. Legitimate rewards do not ask for upfront fees.',
+    patterns: [
+      /\b(?:congratulations|congrats)[\s,!]+you\s+(?:have\s+)?won\b/i,
+      /\b(?:lottery|jackpot|lucky\s+draw|prize\s+money)\b/i,
+      /\bpart[-\s]?time\s+job\b/i,
+      /\bearn\s+(?:rs\.?|₹)?\s*\d+[\d,]*\s*(?:daily|per\s+day)\b/i,
+      /\binaam\b/i,
+    ],
+  },
+  {
+    categoryId: 'remote_access',
+    categoryLabel: 'Screen Sharing / Remote Access App',
+    relatedModuleId: 'what-to-do-after-fraud',
+    relatedSimulationId: 'sim-support-impersonation',
+    urgencyWeight: 3,
+    explanation:
+      'Apps like AnyDesk, TeamViewer, or QuickSupport allow someone else to view your screen, read OTPs, and control your phone remotely.',
+    action: 'Never install screen-sharing or remote-control apps at a caller’s request. Uninstall any unverified app immediately.',
+    patterns: [
+      /\b(?:anydesk|teamviewer|quicksupport|rustdesk|screen\s*share)\b/i,
+      /\bdownload\s+(?:this\s+)?(?:support\s+)?app\b/i,
+      /\binstall\s+apk\b/i,
+      /\.apk\b/i,
+    ],
+  },
+];
+
+export const SHIELD_EXAMPLE_MESSAGES = [
+  {
+    id: 'ex-kyc',
+    title: 'Fake Bank KYC Alert',
+    text: 'URGENT: Your bank account will be blocked within 10 minutes! Complete your PAN KYC update immediately at http://verify-bank-kyc.xyz or share your OTP with our support officer.',
+  },
+  {
+    id: 'ex-qr',
+    title: 'Marketplace QR Refund',
+    text: 'Hi, I am sending Rs 4,500 for the table. Scan this QR code and enter your UPI PIN to receive the payment in your account.',
+  },
+  {
+    id: 'ex-safe',
+    title: 'Normal Family / Utility Reminder',
+    text: 'Hi Maa, I reached home safely. Let us talk tomorrow evening after dinner.',
+  },
+];
