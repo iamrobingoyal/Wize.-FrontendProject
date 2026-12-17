@@ -1,31 +1,33 @@
+import { Lottie } from 'lottie-react';
+import loadingAnimation from '../../assets/loading-animation.json';
+
 export function LoadingSpinner({ label = 'Loading content...' }) {
   return (
     <div
       role="status"
       aria-live="polite"
+      aria-label={label}
       style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
         padding: '3rem 1rem',
-        gap: '0.75rem',
-        color: 'var(--text-secondary)',
       }}
     >
       <div
         aria-hidden="true"
-        style={{
-          width: '2rem',
-          height: '2rem',
-          borderRadius: '50%',
-          border: '3px solid var(--border-color)',
-          borderTopColor: 'var(--brand-primary)',
-          animation: 'wizeSpin 0.8s linear infinite',
-        }}
-      />
-      <span>{label}</span>
-      <style>{`@keyframes wizeSpin { to { transform: rotate(360deg); } }`}</style>
+        className="wize-lottie-loader"
+        style={{ width: '6rem', height: '6rem' }}
+      >
+        <Lottie
+          src={loadingAnimation}
+          autoplay
+          loop
+          style={{ width: '100%', height: '100%' }}
+        />
+      </div>
+      <style>{`[data-theme='dark'] .wize-lottie-loader { filter: invert(1); }`}</style>
     </div>
   );
 }
