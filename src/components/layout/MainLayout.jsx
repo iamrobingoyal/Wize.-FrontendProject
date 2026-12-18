@@ -1,5 +1,4 @@
 import { Header } from './Header.jsx';
-import { Footer } from './Footer.jsx';
 import { SaathiWidget } from '../assistant/SaathiWidget.jsx';
 
 export function MainLayout({ children }) {
@@ -12,7 +11,6 @@ export function MainLayout({ children }) {
       <main id="main-content" className="app-main" tabIndex={-1}>
         {children}
       </main>
-      <Footer />
       <SaathiWidget />
     </div>
   );
