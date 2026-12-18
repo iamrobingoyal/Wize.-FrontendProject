@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { useAuth } from '../hooks/useAuth.js';
@@ -113,6 +113,7 @@ function KineticStoryChapter({
 function GuestHome() {
   const { t } = useAccessibility();
   const { openAssistant } = useAssistant();
+  const navigate = useNavigate();
   const guestQuota = getGuestQuotaStatus();
 
   return (
@@ -204,6 +205,16 @@ function GuestHome() {
           <div className="tara-how-row">
             <motion.div
               className="tara-how-card"
+              role="link"
+              tabIndex={0}
+              style={{ cursor: 'pointer' }}
+              onClick={() => navigate('/academy')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigate('/academy');
+                }
+              }}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -220,6 +231,16 @@ function GuestHome() {
 
             <motion.div
               className="tara-how-card"
+              role="link"
+              tabIndex={0}
+              style={{ cursor: 'pointer' }}
+              onClick={() => navigate('/shield')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigate('/shield');
+                }
+              }}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -236,6 +257,16 @@ function GuestHome() {
 
             <motion.div
               className="tara-how-card"
+              role="button"
+              tabIndex={0}
+              style={{ cursor: 'pointer' }}
+              onClick={() => openAssistant({ section: 'home' })}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openAssistant({ section: 'home' });
+                }
+              }}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -248,18 +279,20 @@ function GuestHome() {
               <p>
                 Voice and text guidance whenever you want quick, non-judgmental clarity.
               </p>
-              <button
-                type="button"
-                className="btn btn--secondary btn--sm"
-                style={{ alignSelf: 'flex-start', marginTop: 'auto' }}
-                onClick={() => openAssistant({ section: 'home' })}
-              >
-                Ask Saathi
-              </button>
             </motion.div>
 
             <motion.div
               className="tara-how-card"
+              role="link"
+              tabIndex={0}
+              style={{ cursor: 'pointer' }}
+              onClick={() => navigate('/help')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  navigate('/help');
+                }
+              }}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -272,13 +305,6 @@ function GuestHome() {
               <p>
                 Always-public Helpline 1930 &amp; cybercrime.gov.in emergency steps.
               </p>
-              <Link
-                to="/help"
-                className="btn btn--secondary btn--sm"
-                style={{ alignSelf: 'flex-start', marginTop: 'auto' }}
-              >
-                Emergency Help
-              </Link>
             </motion.div>
           </div>
         </div>
@@ -291,6 +317,7 @@ function RegisteredHome() {
   const { user } = useAuth();
   const { t } = useAccessibility();
   const { openAssistant } = useAssistant();
+  const navigate = useNavigate();
 
   const learningState = useSelector(selectLearningState);
   const completion = useSelector(selectModuleCompletion);
