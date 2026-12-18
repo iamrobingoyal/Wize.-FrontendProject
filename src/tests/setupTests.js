@@ -33,3 +33,7 @@ if (typeof window !== 'undefined' && typeof window.IntersectionObserver !== 'fun
     disconnect() {}
   };
 }
+
+jest.mock('lottie-react', () => ({
+  Lottie: () => null,
+}));

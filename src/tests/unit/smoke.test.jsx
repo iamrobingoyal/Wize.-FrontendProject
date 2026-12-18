@@ -14,7 +14,7 @@ describe('Wize app shell', () => {
       await screen.findByRole('heading', { name: /digital duniya\. ab bina darr ke\./i })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/digital duniya mein, aapke saath\./i)
+      screen.getByText(/how can we help you today\?/i)
     ).toBeInTheDocument();
   });
 });

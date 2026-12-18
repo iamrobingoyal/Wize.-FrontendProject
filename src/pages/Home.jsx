@@ -316,8 +316,6 @@ function GuestHome() {
 function RegisteredHome() {
   const { user } = useAuth();
   const { t } = useAccessibility();
-  const { openAssistant } = useAssistant();
-  const navigate = useNavigate();
 
   const learningState = useSelector(selectLearningState);
   const completion = useSelector(selectModuleCompletion);
