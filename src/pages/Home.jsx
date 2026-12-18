@@ -196,12 +196,9 @@ function GuestHome() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            style={{ marginBottom: '2.5rem' }}
+            style={{ marginBottom: '2.5rem', textAlign: 'center' }}
           >
             <h2 className="tara-how-title">{t('home.helpTitle')}</h2>
-            <p className="section-subtitle" style={{ marginBottom: 0 }}>
-              Built for everyday families, first-time UPI users, and elders—clear choices without fear.
-            </p>
           </motion.div>
 
           <div className="tara-how-row">
@@ -419,21 +416,6 @@ function RegisteredHome() {
                 ))}
               </div>
             )}
-
-            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', paddingTop: '0.5rem' }}>
-              <button
-                type="button"
-                className="btn btn--secondary btn--sm"
-                onClick={() => openAssistant({ section: 'home' })}
-              >
-                <MessageCircleIcon size={16} />
-                <span>Open Saathi</span>
-              </button>
-              <Link to="/help" className="btn btn--ghost btn--sm">
-                <LifeBuoyIcon size={16} />
-                <span>Open Wize Help (1930)</span>
-              </Link>
-            </div>
           </div>
         </div>
       </div>

@@ -12,7 +12,8 @@ export function LoadingSpinner({ label = 'Loading content...' }) {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '3rem 1rem',
+        minHeight: 'calc(100vh - var(--header-height, 66px))',
+        padding: '2rem 1rem',
       }}
     >
       <div
